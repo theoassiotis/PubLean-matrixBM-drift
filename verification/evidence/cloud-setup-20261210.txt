@@ -1,0 +1,17 @@
+Cloud setup and initial checks, 10 December 2026
+
+Command lake exe cache get
+The cache transfer returned CONNECT tunnel failed, response 403.
+The repeated failing transfer was stopped. Exit status 143.
+The pinned public dependency artifacts were available in read-only local caches.
+
+Initial command lake build --no-ansi
+A generated ProofWidgets package-lock hash required a writable public checkout.
+The initial read-only public-checkout arrangement returned exit status 1.
+Fresh public checkout copies permit their generated files. Shared public artifact caches remain read-only.
+
+Initial command python3 -B verification/check.py
+The temporary build-directory symlink failed the local buildDir path assertion. Exit status 1.
+The source check with the same build storage mounted at the normal .lake directory returned exit status 0.
+
+These summaries omit machine paths and repeated transfer errors. The original console-record hashes are in cloud-build-20261210.json.

@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "date": "2026-12-10",
+  "tested_release_source_commit": "215c1f1d6386ae8825add60a088da02f1e7b68d7",
+  "mathematical_source_sha256": "a4565ac58058d8bb253cc3dfdbd25f9f6d44a1167798d29324989c6f4c21df95",
+  "environment": "Linux x86_64, Cloud workspace",
+  "lean": "4.35.0",
+  "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "cpu_affinity_limit": 3,
+  "public_dependencies": [
+    {
+      "name": "mathlib",
+      "url": "https://github.com/leanprover-community/mathlib4.git",
+      "rev": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+    },
+    {
+      "name": "plausible",
+      "url": "https://github.com/leanprover-community/plausible",
+      "rev": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+    },
+    {
+      "name": "LeanSearchClient",
+      "url": "https://github.com/leanprover-community/LeanSearchClient",
+      "rev": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+    },
+    {
+      "name": "importGraph",
+      "url": "https://github.com/leanprover-community/import-graph",
+      "rev": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+    },
+    {
+      "name": "proofwidgets",
+      "url": "https://github.com/leanprover-community/ProofWidgets4",
+      "rev": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+    },
+    {
+      "name": "aesop",
+      "url": "https://github.com/leanprover-community/aesop",
+      "rev": "4a174c490d8707121c4a9290800489f105d85e07"
+    },
+    {
+      "name": "Qq",
+      "url": "https://github.com/leanprover-community/quote4",
+      "rev": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+    },
+    {
+      "name": "batteries",
+      "url": "https://github.com/leanprover-community/batteries",
+      "rev": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+    },
+    {
+      "name": "Cli",
+      "url": "https://github.com/leanprover/lean4-cli",
+      "rev": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+    }
+  ],
+  "cache_setup": {
+    "command": [
+      "lake",
+      "exe",
+      "cache",
+      "get"
+    ],
+    "exit_status": 143,
+    "network_result": "CONNECT tunnel failed, response 403",
+    "interrupted_after_repeated_transfer_failures": true
+  },
+  "initial_build": {
+    "command": [
+      "lake",
+      "build",
+      "--no-ansi"
+    ],
+    "exit_status": 1,
+    "limitation": "Generated public package hash file was on a read-only checkout"
+  },
+  "initial_source_check": {
+    "command": [
+      "python3",
+      "-B",
+      "verification/check.py"
+    ],
+    "exit_status": 1,
+    "limitation": "Temporary symlinked build-directory layout"
+  },
+  "build": {
+    "command": [
+      "lake",
+      "build",
+      "--no-ansi"
+    ],
+    "exit_status": 0,
+    "elapsed_seconds": 2202.787802560002,
+    "default_target": "MatrixBMDrift",
+    "jobs": 6777,
+    "freshly_built_module_counts": {
+      "MatrixBMDrift": 769,
+      "InterlacingDiffusions": 1346,
+      "LaguerrePilot": 1,
+      "LaguerreGeneral": 62,
+      "LaguerreEvolution": 158,
+      "MatrixBougerol": 71,
+      "CauchyMoments": 79,
+      "InfiniteDyson": 126,
+      "DetStructures": 8
+    },
+    "project_or_companion_artifact_seeding": false,
+    "development_checkouts_hidden": true,
+    "public_dependency_artifact_caches_read_only": true
+  },
+  "source_check": {
+    "command": [
+      "python3",
+      "-B",
+      "verification/check.py"
+    ],
+    "exit_status": 0,
+    "elapsed_seconds": 16.39153696699941,
+    "normal_build_directory_mount": true
+  },
+  "original_console_record_sha256": {
+    "cache.log": "4b9129ac469216beb929a9d63040fd335ad146a0a0e710792acd3569938a8ba2",
+    "build-readonly-public.log": "32bee0e3ad356dfa5bbd7f7e88f7af390574dca7cd7b5b2de5f8962b316a649a",
+    "snapshot-symlink.log": "3e02fe85bee60da78ed7d242829430b708c927d4ce3be29f2f051ff97a5d7be9",
+    "build.log": "2e2b81b908e16eb7789409dc81634b0758d09c848cbda8ff2fa7296232ec492e",
+    "snapshot.log": "d5bfa675aed5641617120dcf950f1de591cc73c3d6d1c138dd6ab86fc5386e8b"
+  },
+  "excerpt_policy": "The build record selects command, completed owned-module and final-status lines. Setup summaries omit paths and repeated errors. Historical evidence files are unchanged.",
+  "optional_proof_checks_executed": []
+}

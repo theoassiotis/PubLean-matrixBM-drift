@@ -1,0 +1,8 @@
+Command python3 -B verification/check.py
+File inventory and hashes passed (5102 files).
+Executable Lean contracts passed (5039 source files).
+Six local companions and nine fixed public dependencies passed.
+26 comparator signatures and isolated challenge placeholders passed.
+
+Exit status 0
+Elapsed seconds 16.392

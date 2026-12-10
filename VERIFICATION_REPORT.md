@@ -10,8 +10,8 @@ Mathlib is fixed at `56a005855ea17e0b0958f73ec801ae140b0a1679`.
 The following checks completed on 6 December 2026 on the mathematical sources
 and configurations from which this snapshot was prepared. The results apply
 to the original module and dependency arrangements. Source preservation checks
-connect those sources to this package. The relocated Lake configuration and
-local dependency arrangement have no fresh clean-build result in this report.
+connect those sources to this package. The clean build of the packaged configuration is recorded in the
+Cloud build section below.
 
 | Check | Targets | Outcome | Historical excerpt |
 | --- | ---: | --- | --- |
@@ -92,3 +92,40 @@ dependency inventories and signature fingerprints.
 These checks do not execute the adapted build or sandbox arrangement.
 The completed lightweight outcomes are in
 [final preparation checks](verification/evidence/final-preparation.txt).
+
+## Clean Cloud build on 10 December 2026
+
+The tested release source commit is `215c1f1d6386ae8825add60a088da02f1e7b68d7`.
+A fresh isolated Linux x86_64 checkout compiled the default `MatrixBMDrift`
+target using Lean 4.35.0 at the commit recorded above. The Lean toolchain,
+Mathlib and all dependency revisions match the source manifest. All six
+companion libraries came from the bundled source. Their build artifacts and
+the project's artifacts were compiled afresh. Pinned public dependency
+artifacts were supplied by read-only standard caches. Development checkouts
+were hidden from the build namespace. Execution was limited to three CPU cores,
+with memory-backed storage for the isolated build outputs.
+
+| Command or check | Exit | Scope |
+| --- | ---: | --- |
+| `lake exe cache get` | 143 | Cache downloads received network 403 responses. The repeated failing transfer was stopped. |
+| Initial `lake build --no-ansi` | 1 | A generated public ProofWidgets hash required a writable public checkout. |
+| Initial source checker | 1 | The temporary symlinked build-directory layout failed a path assertion. |
+| `lake build --no-ansi` | 0 | Default project target and its required bundled companion modules compiled from source. |
+| `python3 -B verification/check.py` | 0 | Source inventory, executable contracts, statement fingerprints, dependency pins and isolated placeholders passed with a normal build-directory mount. |
+
+The successful build completed 6777 Lake jobs in 2202.8 seconds.
+The source checker completed in 16.4 seconds. These results use the
+original release source and configuration. The writable public checkout copies
+and normal directory mount are execution arrangements. The mathematical
+sources, dependency pins and build configuration are unchanged.
+
+[Build console excerpt](verification/evidence/cloud-build-20261210.txt) ·
+[Source checker](verification/evidence/cloud-source-check-20261210.txt) ·
+[Setup outcomes](verification/evidence/cloud-setup-20261210.txt) ·
+[Source-bound build record](verification/evidence/cloud-build-20261210.json)
+
+The historical comparator, axiom and kernel evidence above is preserved.
+This run covers the default production target. Comparator challenge and
+solution suites, `verification/Check.lean`, independent kernels and proof-export
+replays were outside this run. Statement correspondence retains the scope
+and qualifications in CORRESPONDENCE.md and the historical comparisons.
