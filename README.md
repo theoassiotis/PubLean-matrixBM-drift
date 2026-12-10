@@ -49,8 +49,13 @@ The shell scripts run builds and proof checking. Comparator requires Linux,
 Bubblewrap and enabled user namespaces. Its 26 intentional challenge proof
 placeholders stay outside the default build. The matching solutions provide
 proofs with the same statements. [VERIFICATION.md](VERIFICATION.md) explains
-the checks. [VERIFICATION_REPORT.md](VERIFICATION_REPORT.md) identifies the
-historical checks and the source preparation checks actually completed.
+the checks.
+
+A fresh Cloud checkout passed the 6,777-job default production build and
+source-integrity checks on 10 December 2026. The project and required bundled
+companion sources compiled freshly using pinned public dependency caches.
+The [verification report](VERIFICATION_REPORT.md) records this build separately
+from the historical Comparator, statement/axiom and independent-kernel checks.
 
 ## Licence
 
