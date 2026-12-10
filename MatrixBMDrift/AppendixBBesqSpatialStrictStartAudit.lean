@@ -1,0 +1,23 @@
+module
+
+public import MatrixBMDrift.AppendixBBesqSpatialStrictStartDeterminantal
+
+/-! Axiom inventory of the literal strict-start spatial BESQ kernel and the
+all-order factorial formula for the actual evolved Gibbs array. -/
+
+public section
+#print axioms MatrixBMDrift.AppendixB.besqStrictStart_scalar_spectral
+#print axioms MatrixBMDrift.AppendixB.besqStrictStartTerminal_ratio_pair
+#print axioms MatrixBMDrift.AppendixB.det_besqStrictStartRatioMoment_pos
+#print axioms MatrixBMDrift.AppendixB.besqStrictStartTerminalPairing_pos
+#print axioms MatrixBMDrift.AppendixB.besqStrictStartTerminal_abs_pair
+#print axioms MatrixBMDrift.AppendixB.besqStrictStartSpatialKernel_productLaws
+#print axioms MatrixBMDrift.AppendixB.besqStrictStartTopLaw_eq_kernel
+#print axioms MatrixBMDrift.AppendixB.besqStrictStartArrayLaw_probability_and_top
+#print axioms MatrixBMDrift.AppendixB.besqStrictStartArrayDensity_eq_product
+#print axioms MatrixBMDrift.AppendixB.besqStrictStartArrayLaw_hasDensityOn_orderedRows
+#print axioms MatrixBMDrift.AppendixB.integral_besqStrictStartArrayDeterminantalDensity_eq_one
+#print axioms MatrixBMDrift.AppendixB.besqStrictStartSpatial_full_det_proportional
+#print axioms MatrixBMDrift.AppendixB.expectedFactorialMeasure_besqSpatialStrictStart
+#print axioms MatrixBMDrift.AppendixB.besqStrictStart_supplied_arrayLaw_eq
+#print axioms MatrixBMDrift.AppendixB.expectedFactorialMeasure_besqSpatialStrictStartSupplied

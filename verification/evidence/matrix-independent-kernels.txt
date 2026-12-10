@@ -1,0 +1,23 @@
+Selected verbatim log lines. The runner writes the full console output on reproduction.
+
+CPU affinity 0,1
+Command lake comparator --config ComparatorChecks/Matrix/independent.json
+Resolving dependencies
+Building ComparatorChecks.Matrix.Challenge
+⚠ [3240/3240] Replayed ComparatorChecks.Matrix.Challenge
+warning: ComparatorChecks/Matrix/Challenge.lean:10:15: declaration uses `sorry`
+warning: ComparatorChecks/Matrix/Challenge.lean:24:15: declaration uses `sorry`
+Build completed successfully (3240 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, MatrixBMDrift.ComparatorMatrix.theorem11, MatrixBMDrift.ComparatorMatrix.proposition21, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from ComparatorChecks.Matrix.Challenge
+Building ComparatorChecks.Matrix.Solution
+Build completed successfully (5297 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, MatrixBMDrift.ComparatorMatrix.theorem11, MatrixBMDrift.ComparatorMatrix.proposition21, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from ComparatorChecks.Matrix.Solution
+Running con-leche kernel on solution
+con-leche: accepted 78516 declarations (--verified)
+con-leche kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+Exit status 0

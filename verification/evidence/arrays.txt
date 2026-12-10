@@ -1,0 +1,24 @@
+Selected verbatim log lines. The runner writes the full console output on reproduction.
+
+CPU affinity 2,3
+Command lake comparator --config ComparatorChecks/Arrays/comparator.json
+Resolving dependencies
+Building ComparatorChecks.Arrays.Challenge
+⚠ [3243/3243] Built ComparatorChecks.Arrays.Challenge (1.0s)
+warning: ComparatorChecks/Arrays/Challenge.lean:10:15: declaration uses `sorry`
+warning: ComparatorChecks/Arrays/Challenge.lean:25:15: declaration uses `sorry`
+warning: ComparatorChecks/Arrays/Challenge.lean:44:15: declaration uses `sorry`
+warning: ComparatorChecks/Arrays/Challenge.lean:61:15: declaration uses `sorry`
+warning: ComparatorChecks/Arrays/Challenge.lean:93:15: declaration uses `sorry`
+warning: ComparatorChecks/Arrays/Challenge.lean:125:15: declaration uses `sorry`
+warning: ComparatorChecks/Arrays/Challenge.lean:143:15: declaration uses `sorry`
+Build completed successfully (3243 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, MatrixBMDrift.ComparatorArrays.proposition48, MatrixBMDrift.ComparatorArrays.proposition412, MatrixBMDrift.ComparatorArrays.proposition413, MatrixBMDrift.ComparatorArrays.section4, MatrixBMDrift.ComparatorArrays.section4ConstructedDual, MatrixBMDrift.ComparatorArrays.theorem17, MatrixBMDrift.ComparatorArrays.besqStrongGibbsSolution, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from ComparatorChecks.Arrays.Challenge
+Building ComparatorChecks.Arrays.Solution
+✔ [5727/5727] Built ComparatorChecks.Arrays.Solution (2.5s)
+Build completed successfully (5727 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, MatrixBMDrift.ComparatorArrays.proposition48, MatrixBMDrift.ComparatorArrays.proposition412, MatrixBMDrift.ComparatorArrays.proposition413, MatrixBMDrift.ComparatorArrays.section4, MatrixBMDrift.ComparatorArrays.section4ConstructedDual, MatrixBMDrift.ComparatorArrays.theorem17, MatrixBMDrift.ComparatorArrays.besqStrongGibbsSolution, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from ComparatorChecks.Arrays.Solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+Exit status 0

@@ -1,0 +1,17 @@
+{
+  "challenge_module": "ComparatorChecks.Section5.Challenge",
+  "solution_module": "ComparatorChecks.Section5.Solution",
+  "theorem_names": [
+    "MatrixBMDrift.ComparatorSection5.proposition56_strong_gibbs",
+    "MatrixBMDrift.ComparatorSection5.proposition57_general_entrance",
+    "MatrixBMDrift.ComparatorSection5.lemma59_besq_zero_entrance",
+    "MatrixBMDrift.ComparatorSection5.proposition510_conditioned_projected_edge",
+    "MatrixBMDrift.ComparatorSection5.proposition56_all_rows",
+    "MatrixBMDrift.ComparatorSection5.proposition56_same_basis"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

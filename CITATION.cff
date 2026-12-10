@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite the mathematical paper when using this formalisation."
+type: software
+license: Apache-2.0
+title: "Singular values of complex matrix Brownian motion with a matrix drift: Lean formalisation"
+authors:
+  - family-names: Assiotis
+    given-names: Theodoros
+preferred-citation:
+  type: article
+  title: "On the singular values of complex matrix Brownian motion with a matrix drift"
+  authors:
+    - family-names: Assiotis
+      given-names: Theodoros
+  year: 2022
+  url: "https://arxiv.org/abs/2107.05028v2"

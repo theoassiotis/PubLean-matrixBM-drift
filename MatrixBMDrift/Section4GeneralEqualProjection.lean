@@ -1,0 +1,109 @@
+module
+
+public import MatrixBMDrift.Section4GeneralEqualDensity
+public import MatrixBMDrift.Section4AmbientReadout
+public import InterlacingDiffusions.Stochastic.ReflectedCouplingCanonicalObservations
+
+
+
+
+@[expose] public section
+noncomputable section
+set_option backward.isDefEq.respectTransparency false
+
+open Set Filter MeasureTheory ProbabilityTheory
+open scoped NNReal ENNReal ProbabilityTheory
+open InterlacingDiffusions InterlacingDiffusions.Stochastic ContinuousPathHorizon
+open InterlacingDiffusions.Stochastic.ScalarStartLaw
+
+namespace MatrixBMDrift
+namespace commonTwoLevelAssumptions
+
+theorem equal_projection_and_history_of_pairLaw
+    {Ω : Type*} [MeasurableSpace Ω] {n : ℕ} {D : DiffusionFamily} {rate : Row (n+1)} {θ : ℝ}
+    {dualP : Time → ℝ → ℝ → ℝ} (h : commonTwoLevelAssumptions D rate θ dualP)
+    (μ : Measure Ω) [IsProbabilityMeasure μ]
+    (ν₀ : Measure (interiorStrictChamber (Ioi 0) (n+1))) [IsProbabilityMeasure ν₀]
+    (x₀ : interiorStrictChamber (Ioi 0) (n+1))
+    (J : MarkovTransitionFamily (GeneralEqualLive (n+1)))
+    (hJ : ∀ s t, s ≤ t → J.kernel s t = h.equalPairKernel (t-s))
+    (Z : Time → Ω → GeneralEqualLive (n+1)) (hZ : ∀ t, Measurable (Z t))
+    (hFDD : HasMarkovFiniteDimensionalLaws μ Z ((generalEqualLink D rate θ) ∘ₘ ν₀) J)
+    (X : Time → Ω → Row (n+1)) (Y : Time → Ω → Row (n+1))
+    (hX : ∀ t, Measurable (X t)) (hY : ∀ t, Measurable (Y t))
+    (hYi : ∀ᵐ ω ∂μ, ∀ t, Y t ω ∈ positiveChamber (n+1))
+    (hPair : ∀ t, (fun ω => (Z t ω).val) =ᵐ[μ] fun ω => (Y t ω, X t ω)) :
+    HasTwoLevelProjection μ X Y (ν₀.map Subtype.val) (equalLevelLink D rate θ)
+      (dualConditionedDensity D dualP rate θ) ∧
+    HasTwoLevelHistoryLaw μ X Y (equalLevelLink D rate θ) := by
+  let A := interiorStrictChamber (Ioi (0 : ℝ)) (n+1)
+  let Q := h.equalUpperSemigroup
+  let Λ := generalEqualLink D rate θ
+  let _ : IsMarkovKernel Λ := (h.equal_weightedDoob_intertwining 0).1
+  have hA : MeasurableSet A := (isOpen_interiorStrictChamber isOpen_Ioi (n+1)).measurableSet
+  let e : A → Row (n+1) := Subtype.val
+  let r : Row (n+1) → A := observationIn x₀ id
+  let upper : GeneralEqualLive (n+1) → A := physicalUpperProjection x₀
+  have he : MeasurableEmbedding e := MeasurableEmbedding.subtype_coe hA
+  have hr : Measurable r := measurable_observationIn hA x₀ measurable_id
+  have hLeft : Function.LeftInverse r e := fun x => Subtype.ext
+    (observationIn_coe_of_mem x₀ id x.val x.property)
+  have hUpper : Measurable upper := measurable_physicalUpperProjection isOpen_Ioi x₀
+  obtain ⟨hh, _, _⟩ := h.equal_static_inputs
+  have hSupport (x : A) : ∀ᵐ z ∂Λ x, upper z = x :=
+    ae_normalizedPhysicalWeightedFibreKernel_projection isOpen_Ioi (isClosed_equalInterlacing (n+1))
+      (measurable_actualPhysicalDualSpeed (h.dual_regularOn) zero_lt_one (1/(D.a 1*1)))
+      actualPhysicalDualSpeed_ne_top (hh.comp measurable_liveYProjection) x₀ x
+  have hComm (s t : Time) (hst : s ≤ t) : Λ ∘ₖ Q.kernel (t-s) = J.kernel s t ∘ₖ Λ := by
+    rw [hJ s t hst]
+    exact (h.equal_weightedDoob_intertwining (t-s)).2.2.2
+  have hActual (t : Time) :
+      (fun z : GeneralEqualLive (n+1) => (z.val.2, z.val.1)) ∘ Z t =ᵐ[μ] fun ω => (X t ω, Y t ω) :=
+    (hPair t).mono fun _ hh => congrArg Prod.swap hh
+  have hUpperActual (t : Time) : e ∘ upper ∘ Z t =ᵐ[μ] Y t := by
+    filter_upwards [hPair t, hYi] with ω hPair hYi
+    have hh : (Z t ω).val.1 = Y t ω := congrArg Prod.fst hPair
+    have hin : (Z t ω).val.1 ∈ A := by
+      change (Z t ω).val.1 ∈ interiorStrictChamber (Ioi 0) (n+1)
+      rw [hh, ← positiveChamber_eq_interiorStrictChamber]
+      exact hYi t
+    exact (physicalUpperProjection_eq_of_mem x₀ _ hin).trans hh
+  constructor
+  · apply hasTwoLevelProjection_of_linked_pair μ ν₀ Q J Λ e he r hr hLeft upper hUpper
+      (fun z : GeneralEqualLive (n+1) => (z.val.2, z.val.1))
+      ((measurable_snd.prodMk measurable_fst).comp measurable_subtype_coe)
+      hSupport hComm Z hZ hFDD X Y hY hYi hActual hUpperActual (equalLevelLink D rate θ)
+      (h.equalLink_map_pair)
+    intro x hx t ht
+    have hxA : x ∈ interiorStrictChamber (Ioi 0) (n+1) :=
+      positiveChamber_eq_interiorStrictChamber (n+1) ▸ hx
+    rw [Q.extendThrough_apply e r he.measurable hr hLeft ht]
+    exact h.equalUpperKernel_hasDensityOn ht (r x) |>.congr_ae
+      (ae_of_all _ fun y => by
+        rw [observationIn_coe_of_mem x₀ id x hxA]
+        simp only [dualConditionedDensity]
+        rfl)
+  · let lo (z : GeneralEqualLive (n+1)) := z.val.2
+    have hlo : Measurable lo := measurable_snd.comp measurable_subtype_coe
+    let K := (Λ.map lo).comap r hr
+    let : IsMarkovKernel (Λ.map lo) := Kernel.IsMarkovKernel.map Λ hlo
+    refine ⟨K, inferInstance, ?_, ?_⟩
+    · intro y hy
+      have hyA : y ∈ interiorStrictChamber (Ioi 0) (n+1) :=
+        positiveChamber_eq_interiorStrictChamber (n+1) ▸ hy
+      rw [show K y = (Λ.map lo) (r y) from rfl, Kernel.map_apply _ hlo]
+      have hLow := h.equalLink_map_lower (r y)
+      have heq : (r y).val = y := observationIn_coe_of_mem x₀ id y hyA
+      have hLow' := hLow
+      change (Λ (r y)).map lo = _ at hLow'
+      rw [hLow', heq]
+    · intro t
+      have hLowerActual (u : Time) : lo ∘ Z u =ᵐ[μ] X u :=
+        (hPair u).mono fun _ h => congrArg Prod.snd h
+      exact hasCondDistrib_ambientRows_of_linked_pair μ ν₀ Q J Λ e r he.measurable hr hLeft
+        upper hUpper lo hlo hSupport hComm Z hZ hFDD X Y hX
+        (fun u => (hY u).stronglyMeasurable) hLowerActual hUpperActual K
+        (fun a => by change (Λ.map lo) (r (e a)) = (Λ.map lo) a; rw [hLeft a]) t
+
+end commonTwoLevelAssumptions
+end MatrixBMDrift

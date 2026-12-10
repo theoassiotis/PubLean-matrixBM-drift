@@ -1,0 +1,23 @@
+Selected verbatim log lines. The runner writes the full console output on reproduction.
+
+CPU affinity 0,1,2,3
+Command lake comparator --config ComparatorChecks/Appendices/comparator.json
+Resolving dependencies
+Building ComparatorChecks.Appendices.Challenge
+⚠ [6147/6147] Built ComparatorChecks.Appendices.Challenge (4.1s)
+warning: ComparatorChecks/Appendices/Challenge.lean:22:8: declaration uses `sorry`
+warning: ComparatorChecks/Appendices/Challenge.lean:49:8: declaration uses `sorry`
+warning: ComparatorChecks/Appendices/Challenge.lean:73:8: declaration uses `sorry`
+warning: ComparatorChecks/Appendices/Challenge.lean:89:8: declaration uses `sorry`
+warning: ComparatorChecks/Appendices/Challenge.lean:113:8: declaration uses `sorry`
+warning: ComparatorChecks/Appendices/Challenge.lean:125:8: declaration uses `sorry`
+Build completed successfully (6147 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, ComparatorChecks.Appendices.appendixA1_globalSDE, ComparatorChecks.Appendices.appendixA1_conditionedSDE, ComparatorChecks.Appendices.appendixB_temporal, ComparatorChecks.Appendices.appendixB_spatial, ComparatorChecks.Appendices.appendixB_besqZeroEntrance, ComparatorChecks.Appendices.appendixB_besqZeroEntranceEvolution, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from ComparatorChecks.Appendices.Challenge
+Building ComparatorChecks.Appendices.Solution
+✔ [6214/6214] Built ComparatorChecks.Appendices.Solution (2.2s)
+Build completed successfully (6214 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, ComparatorChecks.Appendices.appendixA1_globalSDE, ComparatorChecks.Appendices.appendixA1_conditionedSDE, ComparatorChecks.Appendices.appendixB_temporal, ComparatorChecks.Appendices.appendixB_spatial, ComparatorChecks.Appendices.appendixB_besqZeroEntrance, ComparatorChecks.Appendices.appendixB_besqZeroEntranceEvolution, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from ComparatorChecks.Appendices.Solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+Exit status 0

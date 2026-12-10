@@ -1,0 +1,21 @@
+Selected verbatim log lines. The runner writes the full console output on reproduction.
+
+CPU affinity 0,1,2,3
+Command lake comparator --config ComparatorChecks/Origin/comparator.json
+Resolving dependencies
+Building ComparatorChecks.Origin.Challenge
+✔ [5982/5983] Built ComparatorChecks.Origin.Definitions (2.5s)
+⚠ [5983/5983] Built ComparatorChecks.Origin.Challenge (2.1s)
+warning: ComparatorChecks/Origin/Challenge.lean:18:8: declaration uses `sorry`
+warning: ComparatorChecks/Origin/Challenge.lean:34:8: declaration uses `sorry`
+Build completed successfully (5983 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, MatrixBMDrift.ComparatorOrigin.besq_origin_reflected_law, MatrixBMDrift.ComparatorOrigin.remark513_besq_origin_edge, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from ComparatorChecks.Origin.Challenge
+Building ComparatorChecks.Origin.Solution
+⚠ [6126/6126] Built ComparatorChecks.Origin.Solution (2.1s)
+warning: ComparatorChecks/Origin/Solution.lean:30:13: Variable name `a` is not explicitly referenced.
+Build completed successfully (6126 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, MatrixBMDrift.ComparatorOrigin.besq_origin_reflected_law, MatrixBMDrift.ComparatorOrigin.remark513_besq_origin_edge, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from ComparatorChecks.Origin.Solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+Exit status 0

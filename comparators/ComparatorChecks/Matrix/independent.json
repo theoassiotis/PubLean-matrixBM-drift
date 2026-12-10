@@ -1,0 +1,22 @@
+{
+  "challenge_module": "ComparatorChecks.Matrix.Challenge",
+  "solution_module": "ComparatorChecks.Matrix.Solution",
+  "theorem_names": [
+    "MatrixBMDrift.ComparatorMatrix.theorem11",
+    "MatrixBMDrift.ComparatorMatrix.proposition21"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "external_kernels": {
+    "con-leche": [
+      "con-leche"
+    ],
+    "nanoda": [
+      "nanoda_bin"
+    ]
+  }
+}

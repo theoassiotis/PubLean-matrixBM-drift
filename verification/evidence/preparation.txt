@@ -1,0 +1,12 @@
+Preparation checks, 9 December 2026
+
+5039 mathematical Lean files preserve executable token hashes.
+All bundled Lean imports resolve to bundled or pinned public source, or the standard toolchain.
+Six local companion dependency paths and nine exact public dependency pins checked.
+Seven comparator configurations are byte-identical to the historical configurations.
+24 historical checking input hashes verified against the recorded source snapshot.
+26 explicit comparator signatures and their designated proof placeholders checked.
+Local documentation file links checked.
+Private paths, repository URLs and source revisions absent from the payload.
+Both shell scripts pass bash -n.
+No build, comparator, kernel replay, upload or automation ran during preparation.

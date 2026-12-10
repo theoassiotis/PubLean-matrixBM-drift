@@ -1,0 +1,13 @@
+{
+  "challenge_module": "ComparatorChecks.Origin.Challenge",
+  "solution_module": "ComparatorChecks.Origin.Solution",
+  "theorem_names": [
+    "MatrixBMDrift.ComparatorOrigin.besq_origin_reflected_law",
+    "MatrixBMDrift.ComparatorOrigin.remark513_besq_origin_edge"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

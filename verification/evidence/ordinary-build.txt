@@ -1,0 +1,6 @@
+Selected verbatim log lines. The runner writes the full console output on reproduction.
+
+CPU affinity 0,1,2,3
+Command lake build --no-ansi
+Build completed successfully (6777 jobs).
+Exit status 0

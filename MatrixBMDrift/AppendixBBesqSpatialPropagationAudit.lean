@@ -1,0 +1,27 @@
+module
+
+public import MatrixBMDrift.AppendixBBesqSpatialPropagationTerminal
+
+/-! Trust-zero axiom inventory for the actual positive physical propagation
+receiver and its concrete spectral terminal consumer. -/
+
+public section
+
+#print axioms MatrixBMDrift.AppendixB.nonnegativeForward_absoluteTerminal
+#print axioms MatrixBMDrift.AppendixB.nonnegativeForward_backward_ae
+#print axioms MatrixBMDrift.AppendixB.positiveThresholdTransfer_backward_integrable
+#print axioms MatrixBMDrift.AppendixB.positiveThresholdTransfer_backward_pairing
+#print axioms MatrixBMDrift.AppendixB.positiveThresholdTransfer_backward_absolute_pairing
+#print axioms MatrixBMDrift.AppendixB.PositiveThresholdForwardData.backward_pairing
+#print axioms MatrixBMDrift.AppendixB.PositiveThresholdForwardData.backward_absolute_pairing
+#print axioms MatrixBMDrift.AppendixB.PositiveThresholdForwardData.backward_integrable
+#print axioms MatrixBMDrift.AppendixB.spatialPropagation_odd_equal_integrable
+#print axioms MatrixBMDrift.AppendixB.spatialPropagation_even_scale_integrable
+#print axioms MatrixBMDrift.AppendixB.spatialPropagation_positiveOdd_pos
+#print axioms MatrixBMDrift.AppendixB.spatialPropagation_positiveEven_pos
+#print axioms MatrixBMDrift.AppendixB.spatialPropagation_positiveOdd_terminal_absolute
+#print axioms MatrixBMDrift.AppendixB.spatialPropagation_actual_forwardData
+#print axioms MatrixBMDrift.AppendixB.spatialPropagation_actual_terminal_integrable
+#print axioms MatrixBMDrift.AppendixB.spatialPropagation_actual_backward_absolute
+#print axioms MatrixBMDrift.AppendixB.spatialPropagation_actual_backward_pairing
+#print axioms MatrixBMDrift.AppendixB.spatialPropagation_actual_backward_integrable

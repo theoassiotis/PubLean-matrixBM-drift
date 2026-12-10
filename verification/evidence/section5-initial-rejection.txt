@@ -1,0 +1,21 @@
+Selected verbatim log lines. The runner writes the full console output on reproduction.
+
+CPU affinity 0,1,2,3
+Command lake comparator --config ComparatorChecks/Section5/comparator.json
+Resolving dependencies
+Building ComparatorChecks.Section5.Challenge
+⚠ [5666/5666] Built ComparatorChecks.Section5.Challenge (2.3s)
+warning: ComparatorChecks/Section5/Challenge.lean:18:8: declaration uses `sorry`
+warning: ComparatorChecks/Section5/Challenge.lean:42:8: declaration uses `sorry`
+warning: ComparatorChecks/Section5/Challenge.lean:61:8: declaration uses `sorry`
+warning: ComparatorChecks/Section5/Challenge.lean:73:8: declaration uses `sorry`
+warning: ComparatorChecks/Section5/Challenge.lean:98:8: declaration uses `sorry`
+warning: ComparatorChecks/Section5/Challenge.lean:119:8: declaration uses `sorry`
+Build completed successfully (5666 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, MatrixBMDrift.ComparatorSection5.proposition56_strong_gibbs, MatrixBMDrift.ComparatorSection5.proposition57_general_entrance, MatrixBMDrift.ComparatorSection5.lemma59_besq_zero_entrance, MatrixBMDrift.ComparatorSection5.proposition510_conditioned_projected_edge, MatrixBMDrift.ComparatorSection5.proposition56_all_rows, MatrixBMDrift.ComparatorSection5.proposition56_same_basis, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from ComparatorChecks.Section5.Challenge
+Building ComparatorChecks.Section5.Solution
+✔ [5795/5795] Built ComparatorChecks.Section5.Solution (2.0s)
+Build completed successfully (5795 jobs).
+error: Const does not match between challenge and target 'MatrixBMDrift.ComparatorSection5.proposition56_strong_gibbs._proof_2'
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, MatrixBMDrift.ComparatorSection5.proposition56_strong_gibbs, MatrixBMDrift.ComparatorSection5.proposition57_general_entrance, MatrixBMDrift.ComparatorSection5.lemma59_besq_zero_entrance, MatrixBMDrift.ComparatorSection5.proposition510_conditioned_projected_edge, MatrixBMDrift.ComparatorSection5.proposition56_all_rows, MatrixBMDrift.ComparatorSection5.proposition56_same_basis, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from ComparatorChecks.Section5.Solution
+Exit status 1

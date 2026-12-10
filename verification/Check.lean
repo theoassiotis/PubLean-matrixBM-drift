@@ -1,0 +1,59 @@
+import ComparatorChecks.Matrix.Solution
+import ComparatorChecks.Conditioning.Solution
+import ComparatorChecks.Arrays.Solution
+import ComparatorChecks.Section5.Solution
+import ComparatorChecks.Origin.Solution
+import ComparatorChecks.Appendices.Solution
+
+#check MatrixBMDrift.ComparatorMatrix.theorem11
+#print axioms MatrixBMDrift.ComparatorMatrix.theorem11
+#check MatrixBMDrift.ComparatorMatrix.proposition21
+#print axioms MatrixBMDrift.ComparatorMatrix.proposition21
+#check MatrixBMDrift.ComparatorConditioning.theorem14
+#print axioms MatrixBMDrift.ComparatorConditioning.theorem14
+#check MatrixBMDrift.ComparatorConditioning.corollary16
+#print axioms MatrixBMDrift.ComparatorConditioning.corollary16
+#check MatrixBMDrift.ComparatorConditioning.section3
+#print axioms MatrixBMDrift.ComparatorConditioning.section3
+#check MatrixBMDrift.ComparatorArrays.proposition48
+#print axioms MatrixBMDrift.ComparatorArrays.proposition48
+#check MatrixBMDrift.ComparatorArrays.proposition412
+#print axioms MatrixBMDrift.ComparatorArrays.proposition412
+#check MatrixBMDrift.ComparatorArrays.proposition413
+#print axioms MatrixBMDrift.ComparatorArrays.proposition413
+#check MatrixBMDrift.ComparatorArrays.section4
+#print axioms MatrixBMDrift.ComparatorArrays.section4
+#check MatrixBMDrift.ComparatorArrays.section4ConstructedDual
+#print axioms MatrixBMDrift.ComparatorArrays.section4ConstructedDual
+#check MatrixBMDrift.ComparatorArrays.theorem17
+#print axioms MatrixBMDrift.ComparatorArrays.theorem17
+#check MatrixBMDrift.ComparatorArrays.besqStrongGibbsSolution
+#print axioms MatrixBMDrift.ComparatorArrays.besqStrongGibbsSolution
+#check MatrixBMDrift.ComparatorSection5.proposition56_strong_gibbs
+#print axioms MatrixBMDrift.ComparatorSection5.proposition56_strong_gibbs
+#check MatrixBMDrift.ComparatorSection5.proposition57_general_entrance
+#print axioms MatrixBMDrift.ComparatorSection5.proposition57_general_entrance
+#check MatrixBMDrift.ComparatorSection5.lemma59_besq_zero_entrance
+#print axioms MatrixBMDrift.ComparatorSection5.lemma59_besq_zero_entrance
+#check MatrixBMDrift.ComparatorSection5.proposition510_conditioned_projected_edge
+#print axioms MatrixBMDrift.ComparatorSection5.proposition510_conditioned_projected_edge
+#check MatrixBMDrift.ComparatorSection5.proposition56_all_rows
+#print axioms MatrixBMDrift.ComparatorSection5.proposition56_all_rows
+#check MatrixBMDrift.ComparatorSection5.proposition56_same_basis
+#print axioms MatrixBMDrift.ComparatorSection5.proposition56_same_basis
+#check MatrixBMDrift.ComparatorOrigin.besq_origin_reflected_law
+#print axioms MatrixBMDrift.ComparatorOrigin.besq_origin_reflected_law
+#check MatrixBMDrift.ComparatorOrigin.remark513_besq_origin_edge
+#print axioms MatrixBMDrift.ComparatorOrigin.remark513_besq_origin_edge
+#check ComparatorChecks.Appendices.appendixA1_globalSDE
+#print axioms ComparatorChecks.Appendices.appendixA1_globalSDE
+#check ComparatorChecks.Appendices.appendixA1_conditionedSDE
+#print axioms ComparatorChecks.Appendices.appendixA1_conditionedSDE
+#check ComparatorChecks.Appendices.appendixB_temporal
+#print axioms ComparatorChecks.Appendices.appendixB_temporal
+#check ComparatorChecks.Appendices.appendixB_spatial
+#print axioms ComparatorChecks.Appendices.appendixB_spatial
+#check ComparatorChecks.Appendices.appendixB_besqZeroEntrance
+#print axioms ComparatorChecks.Appendices.appendixB_besqZeroEntrance
+#check ComparatorChecks.Appendices.appendixB_besqZeroEntranceEvolution
+#print axioms ComparatorChecks.Appendices.appendixB_besqZeroEntranceEvolution

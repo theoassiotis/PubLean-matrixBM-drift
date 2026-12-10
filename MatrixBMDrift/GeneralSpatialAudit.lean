@@ -1,0 +1,42 @@
+module
+
+public import MatrixBMDrift.GeneralSpatialStrictStart
+
+/-! Axiom inventory of the general Section-4 physical spatial adapter.
+The explicit analytic receiving conditions are genuine hypotheses of the
+printed theorem types, rather than hidden existence axioms. -/
+
+public section
+#print axioms MatrixBMDrift.AppendixB.generalSpatialForwardData
+#print axioms MatrixBMDrift.AppendixB.generalSpatialKernel_rawLaws
+#print axioms MatrixBMDrift.AppendixB.generalSpatialKernel_productLaws
+#print axioms MatrixBMDrift.AppendixB.generalSpatialPropagation_adjacent
+#print axioms MatrixBMDrift.AppendixB.measurable_generalSpatialKernel_fixed
+#print axioms MatrixBMDrift.AppendixB.generalSpatial_full_det_product
+#print axioms MatrixBMDrift.AppendixB.generalSpatial_factorial_of_spatial_fullDeterminant
+#print axioms MatrixBMDrift.AppendixB.GeneralSpatialDiffusionData.weights_measurable
+#print axioms MatrixBMDrift.AppendixB.GeneralSpatialDiffusionData.weights_positive
+#print axioms MatrixBMDrift.AppendixB.generalSpatial_ratio_terminal_pair
+#print axioms MatrixBMDrift.AppendixB.generalSpatial_spectralMoment_det_pos
+#print axioms MatrixBMDrift.AppendixB.GeneralSpatialDiffusionData.topLaw_eq_kernel
+#print axioms MatrixBMDrift.AppendixB.GeneralSpatialDiffusionData.arrayDensity_eq_product
+#print axioms MatrixBMDrift.AppendixB.GeneralSpatialDiffusionData.arrayLaw_probability
+#print axioms MatrixBMDrift.AppendixB.GeneralSpatialDiffusionData.arrayLaw_hasDensityOn
+#print axioms MatrixBMDrift.AppendixB.GeneralSpatialDiffusionData.terminalProducts_and_pairing_pos_of_ratioBasis
+#print axioms MatrixBMDrift.AppendixB.GeneralSpatialDiffusionData.full_det_proportional
+#print axioms MatrixBMDrift.AppendixB.GeneralSpatialDiffusionData.expectedFactorialMeasure
+#print axioms MatrixBMDrift.AppendixB.GeneralSpatialDiffusionData.supplied_arrayLaw_eq
+#print axioms MatrixBMDrift.AppendixB.GeneralSpatialDiffusionData.expectedFactorialMeasure_supplied
+#print axioms MatrixBMDrift.AppendixB.GeneralSpatialDiffusionData.expectedFactorialMeasure_of_ratioBasis
+#print axioms MatrixBMDrift.AppendixB.GeneralSpatialDiffusionData.expectedFactorialMeasure_supplied_of_ratioBasis
+#print axioms MatrixBMDrift.AppendixB.generalSpatialForward_finset_ratios
+#print axioms MatrixBMDrift.AppendixB.exists_generalSpatialSignedOddForward_basis
+#print axioms MatrixBMDrift.AppendixB.generalSpatialSignedOddForward_eq_carry
+#print axioms MatrixBMDrift.AppendixB.generalSpatialLocalProducts_of_pairRatioLaws
+#print axioms MatrixBMDrift.AppendixB.exists_generalSpatialCarry_basis
+#print axioms MatrixBMDrift.AppendixB.GeneralSpatialDiffusionData.pairRatioLaws_exists
+#print axioms MatrixBMDrift.AppendixB.GeneralSpatialDiffusionData.localProducts
+#print axioms MatrixBMDrift.AppendixB.GeneralSpatialDiffusionData.terminalRatioBasis_exists
+#print axioms MatrixBMDrift.AppendixB.GeneralSpatialDiffusionData.terminalProducts_and_pairing_pos
+#print axioms MatrixBMDrift.AppendixB.GeneralSpatialDiffusionData.expectedFactorialMeasure_strictStart
+#print axioms MatrixBMDrift.AppendixB.GeneralSpatialDiffusionData.expectedFactorialMeasure_strictStart_supplied

@@ -1,0 +1,21 @@
+Lean v4.35.0, eb6cafb7290e8bd5f2937522d8d804f58f02bafc
+
+Native Bubblewrap probe inside the managed shell
+  bwrap --unshare-user --unshare-net --ro-bind / / -- /bin/true
+  bwrap: setting up uid map: Read-only file system
+The same native probe with workspace execution permission exited 0.
+
+Small separate Comparator fixture with one target, exampleTarget (n : Nat) : n = n
+Command lake comparator --paranoid
+Direct invocation on this host failed before judging the example
+  bwrap: Can't create file /run/user: Read-only file system
+Acceptance excerpt from the fixture
+  Lean paranoid kernel accepts the solution
+  lean4lean kernel accepts the solution
+  nanoda kernel accepts the solution
+  con-leche kernel accepts the solution
+  con-ron kernel accepts the solution
+  Lean default kernel accepts the solution
+  Your solution is okay!
+Fixture exit status 0
+This fixture did not verify a paper result.

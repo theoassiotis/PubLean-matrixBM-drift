@@ -1,0 +1,17 @@
+Final lightweight preparation checks, 10 December 2026
+
+Fresh source comparison passed for 5,039 library and comparator Lean files against fixed inputs.
+Executable content and layout outside comment spans are preserved.
+All six companion libraries are included at the same resolved mathematical source versions.
+Static import completeness has no unresolved project imports.
+All seven comparator JSON configurations are byte-identical to their historical versions.
+All 12 historical excerpt input/copy hashes and redaction counts agree.
+The six companion buildDir paths resolve within the root .lake/vendor-build tree.
+Pinned Lake source confirms its inner sandbox grants writes to the root .lake.
+The displayed signature fingerprints and exact dependency package sets were checked independently.
+Synthetic axiom-log parser fixtures accept the allowed set and reject a missing target or extra axiom.
+Both shell scripts pass bash -n. Their build and proof-checking commands were not executed.
+Public-content and credential-pattern scans passed with no matches.
+All 149 local documentation file links resolve. The standard Apache-2.0 text matches.
+The final standalone inventory/source checker passed for 5,102 inventoried files and 5,039 Lean contracts.
+Final file hashes and the review archive are checked separately after writing this record.

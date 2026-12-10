@@ -1,0 +1,18 @@
+{
+  "challenge_module": "ComparatorChecks.Appendices.Challenge",
+  "solution_module": "ComparatorChecks.Appendices.Solution",
+  "definition_names": [],
+  "theorem_names": [
+    "ComparatorChecks.Appendices.appendixA1_globalSDE",
+    "ComparatorChecks.Appendices.appendixA1_conditionedSDE",
+    "ComparatorChecks.Appendices.appendixB_temporal",
+    "ComparatorChecks.Appendices.appendixB_spatial",
+    "ComparatorChecks.Appendices.appendixB_besqZeroEntrance",
+    "ComparatorChecks.Appendices.appendixB_besqZeroEntranceEvolution"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

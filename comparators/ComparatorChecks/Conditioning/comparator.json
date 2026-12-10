@@ -1,0 +1,15 @@
+{
+  "challenge_module": "ComparatorChecks.Conditioning.Challenge",
+  "solution_module": "ComparatorChecks.Conditioning.Solution",
+  "theorem_names": [
+    "MatrixBMDrift.ComparatorConditioning.theorem14",
+    "MatrixBMDrift.ComparatorConditioning.corollary16",
+    "MatrixBMDrift.ComparatorConditioning.section3"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,265 @@
+{
+  "schema": 1,
+  "statements": [
+    {
+      "declaration": "MatrixBMDrift.ComparatorMatrix.theorem11",
+      "suite": "Matrix",
+      "source": "comparators/ComparatorChecks/Matrix/Challenge.lean",
+      "signature": "public theorem theorem11 (k n : ℕ) {Ω : Type*} [MeasurableSpace Ω] :\n  n ≤ k → ∀ (P : Measure Ω) (B : Time → Ω → CMatrix k n) (M : CMatrix k n),\n    IsComplexMatrixBrownian P B →\n      let X := fun t ω => ascendingEigenvalues (driftedGram B M t ω)\n      let μ := ascendingEigenvalues (gram M)\n      ∃ Q : MarkovSemigroup (ClosedChamber n),\n        HasMarkovLaw P X Q ∧\n        (∀ᵐ ω ∂P, (X 0 ω).val = 0) ∧\n        (∀ᵐ ω ∂P, ∀ t : Time, 0 < t → (X t ω).val ∈ positiveChamber n) ∧\n        ∀ (t : Time), 0 < t → ∀ x : ClosedChamber n,\n          HasDensityOn (Measure.map Subtype.val (Q.kernel t x)) volume (positiveChamber n)\n              (driftSpectralDensity ((k - n : ℕ) : ℝ) μ.val t x.val)",
+      "signature_token_sha256": "c55712b05dafbea88160f1fa577974b755d788feeeacf1019a4d60beb15349be",
+      "proof_status": "proved at the documented scope",
+      "scope_reference": "CORRESPONDENCE.md",
+      "hypotheses": "All binders and hypotheses are explicit in this signature and its imported definitions. See CORRESPONDENCE.md for scalar-law, boundary, Gibbs initialization, (AO), and (E) qualifications."
+    },
+    {
+      "declaration": "MatrixBMDrift.ComparatorMatrix.proposition21",
+      "suite": "Matrix",
+      "source": "comparators/ComparatorChecks/Matrix/Challenge.lean",
+      "signature": "public theorem proposition21 (k n : ℕ) {Ω : Type*} [MeasurableSpace Ω] :\n  n ≤ k → ∀ (P : Measure Ω) (B : Time → Ω → CMatrix k n) (M : CMatrix k n),\n    IsComplexMatrixBrownian P B →\n      ∃ L Q : MarkovSemigroup (PSDMatrix n),\n        (∀ (t : Time) (A : CMatrix k n),\n          L.kernel t (gram A) = Measure.map (fun Z => gram (A + Z)) (matrixGaussian k n t)) ∧\n        HasMarkovLaw P (driftedGram B M) Q ∧\n        (∀ᵐ ω ∂P, (driftedGram B M 0 ω).val = 0) ∧\n        (∀ᵐ ω ∂P, ∀ t : Time, 0 < t → (driftedGram B M t ω).val.PosDef) ∧\n        (∀ X, 0 < matrixBesselH M X) ∧\n        ∀ (t : Time) (X : PSDMatrix n),\n          Q.kernel t X =\n            (L.kernel t X).withDensity\n              (fun Y => ENNReal.ofReal\n                (Real.exp (-driftEnergy M * (t : ℝ) / 2) *\n                  (matrixBesselH M Y / matrixBesselH M X)))",
+      "signature_token_sha256": "4eee4684f766767d4b90fddb7999d8686a93890eaad95803912c3604234e1ff5",
+      "proof_status": "proved at the documented scope",
+      "scope_reference": "CORRESPONDENCE.md",
+      "hypotheses": "All binders and hypotheses are explicit in this signature and its imported definitions. See CORRESPONDENCE.md for scalar-law, boundary, Gibbs initialization, (AO), and (E) qualifications."
+    },
+    {
+      "declaration": "MatrixBMDrift.ComparatorConditioning.theorem14",
+      "suite": "Conditioning",
+      "source": "comparators/ComparatorChecks/Conditioning/Challenge.lean",
+      "signature": "public theorem theorem14 (n : ℕ) :\n  ∀ (δ : ℝ) (μ : Chamber n), 2 ≤ δ →\n    (∀ i, ∃ L : ℝ → Measure RealPath, IsWideBESQ δ (μ.val i / 2) L) ∧\n    ∀ laws : Fin n → ℝ → Measure RealPath,\n      (∀ i, IsWideBESQ δ (μ.val i / 2) (laws i)) →\n      ∃ Q : MarkovSemigroup (Row n),\n        (∀ x : Chamber n,\n          let P := independentLaw laws x.val\n          let A := noCollision (n := n) (Set.Ioi 0)\n          0 < P A ∧ HasMarkovLaw (ProbabilityTheory.cond P A) observe Q) ∧\n        ∀ (x : Chamber n) (t : Time), 0 < t →\n          HasDensityOn (Q.kernel t x.val) volume (positiveChamber n)\n              (driftSpectralDensity (δ / 2 - 1) μ.val t x.val)",
+      "signature_token_sha256": "1b54caadcc7ba2fe0e995e128e5ca00c8c84c1f85e930ce8d7eb15f205690c83",
+      "proof_status": "proved at the documented scope",
+      "scope_reference": "CORRESPONDENCE.md",
+      "hypotheses": "All binders and hypotheses are explicit in this signature and its imported definitions. See CORRESPONDENCE.md for scalar-law, boundary, Gibbs initialization, (AO), and (E) qualifications."
+    },
+    {
+      "declaration": "MatrixBMDrift.ComparatorConditioning.corollary16",
+      "suite": "Conditioning",
+      "source": "comparators/ComparatorChecks/Conditioning/Challenge.lean",
+      "signature": "public theorem corollary16 {n : ℕ} (δ : ℝ) (hδ : 2 ≤ δ) (x μ : Chamber n)\n    (L K : Fin n → ℝ → Measure RealPath)\n    (hL : ∀ i, IsWideBESQ δ (μ.val i / 2) (L i))\n    (hK : ∀ i, IsWideBESQ δ (x.val i / 2) (K i)) :\n    let A := noCollision (n := n) (Ioi 0)\n    (ProbabilityTheory.cond (independentLaw L x.val) A).map (observe 1) =\n      (ProbabilityTheory.cond (independentLaw K μ.val) A).map (observe 1)",
+      "signature_token_sha256": "abf81fc027586133ddbd01b3e3cf83e06dbdfc2ebcd217a33ff7fa80eb5d0090",
+      "proof_status": "proved at the documented scope",
+      "scope_reference": "CORRESPONDENCE.md",
+      "hypotheses": "All binders and hypotheses are explicit in this signature and its imported definitions. See CORRESPONDENCE.md for scalar-law, boundary, Gibbs initialization, (AO), and (E) qualifications."
+    },
+    {
+      "declaration": "MatrixBMDrift.ComparatorConditioning.section3",
+      "suite": "Conditioning",
+      "source": "comparators/ComparatorChecks/Conditioning/Challenge.lean",
+      "signature": "public theorem section3 (n : ℕ) :\n  ∀ (D : DiffusionFamily) (rate : Row n),\n    D.IsAdmissible → D.AsymptoticallyOrdered →\n    StrictMono rate → (∀ i, 0 ≤ rate i) →\n    ∃ Q : MarkovSemigroup (Row n),\n      (∀ x ∈ orderedIn D.interval n,\n        let P := independentLaw (fun i => D.paths (rate i)) x\n        let A := noCollision (n := n) D.interval\n        0 < determinantH D.eigenfunction rate x ∧\n        P A = ENNReal.ofReal\n          (determinantH D.eigenfunction rate x / ∏ i, D.eigenfunction (rate i) (x i)) ∧\n        HasMarkovLaw (ProbabilityTheory.cond P A) observe Q) ∧\n      ∀ x ∈ orderedIn D.interval n, ∀ t : Time, 0 < t →\n        HasDensityOn (Q.kernel t x) volume (orderedIn D.interval n)\n          (generalConditionedDensity D.eigenfunction D.p rate t x)",
+      "signature_token_sha256": "c7785af2dca0a316cbce99f740cc260525e904c2b3594b586ed8bcbe284231d3",
+      "proof_status": "proved at the documented scope",
+      "scope_reference": "CORRESPONDENCE.md",
+      "hypotheses": "All binders and hypotheses are explicit in this signature and its imported definitions. See CORRESPONDENCE.md for scalar-law, boundary, Gibbs initialization, (AO), and (E) qualifications."
+    },
+    {
+      "declaration": "MatrixBMDrift.ComparatorArrays.proposition48",
+      "suite": "Arrays",
+      "source": "comparators/ComparatorChecks/Arrays/Challenge.lean",
+      "signature": "public theorem proposition48 (n : ℕ) :\n  ∀ (D : DiffusionFamily) (rate : Row n) (θ : ℝ),\n    D.interval = Set.Ioi 0 → D.HasSmoothCoefficients → D.IsAdmissibleAt 0 →\n    EntranceZeroNaturalInfinity D.a D.b → orderedParametersBelow rate θ →\n    (∀ i, D.IsAdmissibleAt (rate i)) → D.IsAdmissibleAt θ →\n    (∀ y : Row n, weakPositiveRow y →\n      let A := {x | x ∈ positiveChamber n ∧ equalInterlaces x y}\n      IntegrableOn (equalLinkWeight D rate θ) A ∧\n      (∫ x in A, equalLinkWeight D rate θ x) = equalLinkNormalizer D rate θ y) ∧\n    (∀ y : Row (n + 1), weakPositiveRow y →\n      let A := {x | x ∈ positiveChamber n ∧ unequalInterlaces x y}\n      IntegrableOn (unequalLinkWeight D rate θ) A ∧\n      (∫ x in A, unequalLinkWeight D rate θ x) = unequalLinkNormalizer D rate θ y)",
+      "signature_token_sha256": "cde27d6b0fcb08c64c4eac816ff3b331e0c1d64825fe905f9f5c39f1b5a7f538",
+      "proof_status": "proved at the documented scope",
+      "scope_reference": "CORRESPONDENCE.md",
+      "hypotheses": "All binders and hypotheses are explicit in this signature and its imported definitions. See CORRESPONDENCE.md for scalar-law, boundary, Gibbs initialization, (AO), and (E) qualifications."
+    },
+    {
+      "declaration": "MatrixBMDrift.ComparatorArrays.proposition412",
+      "suite": "Arrays",
+      "source": "comparators/ComparatorChecks/Arrays/Challenge.lean",
+      "signature": "public theorem proposition412 (n : ℕ) {Ω : Type*} [MeasurableSpace Ω] :\n  ∀ (D : DiffusionFamily) (rate : Row n) (θ : ℝ) (dualP : Time → ℝ → ℝ → ℝ),\n    commonTwoLevelAssumptions D rate θ dualP →\n    ∀ (M : Measure (Row (n + 1))) (P : Measure Ω) (X : Time → Ω → Row n)\n      (Y W Kplus Kminus : Time → Ω → Row (n + 1)) (L : MarkovSemigroup (Row n)),\n      IsProbabilityMeasure M → M (positiveChamber (n + 1))ᶜ = 0 →\n      (∀ᵐ ω ∂P, Continuous (fun t => X t ω) ∧ ∀ t, X t ω ∈ positiveChamber n) →\n      HasAutonomousLowerLaw P X (Y 0) L →\n      HasInteriorDensity L (dualConditionedDensity D dualP rate θ) →\n      Measure.map (fun ω => (X 0 ω, Y 0 ω)) P = twoLevelLaw M (unequalLevelLink D rate θ) →\n      IsReflectedAbove P X Y W Kplus Kminus D.a (wideDrift D.a D.b (D.eigenfunction θ))\n        (fun i => if h : 0 < i.val then\n          some ⟨i.val - 1, (Nat.sub_lt h Nat.zero_lt_one).trans_le (Nat.le_of_lt_succ i.isLt)⟩\n        else none)\n        (fun i => if h : i.val < n then some ⟨i.val, h⟩ else none) →\n      HasTwoLevelProjection P X Y M (unequalLevelLink D rate θ)\n        (generalConditionedDensity D.eigenfunction D.p (appendParameter rate θ))",
+      "signature_token_sha256": "caf1e489512022fe14665b7435fdec024b905f8b36e9e836b7f0344dbe65b829",
+      "proof_status": "proved at the documented scope",
+      "scope_reference": "CORRESPONDENCE.md",
+      "hypotheses": "All binders and hypotheses are explicit in this signature and its imported definitions. See CORRESPONDENCE.md for scalar-law, boundary, Gibbs initialization, (AO), and (E) qualifications."
+    },
+    {
+      "declaration": "MatrixBMDrift.ComparatorArrays.proposition413",
+      "suite": "Arrays",
+      "source": "comparators/ComparatorChecks/Arrays/Challenge.lean",
+      "signature": "public theorem proposition413 (n : ℕ) {Ω : Type*} [MeasurableSpace Ω] :\n  ∀ (D : DiffusionFamily) (rate : Row n) (θ : ℝ) (dualP : Time → ℝ → ℝ → ℝ),\n    commonTwoLevelAssumptions D rate θ dualP →\n    ∀ (M : Measure (Row n)) (P : Measure Ω) (X Y W Kplus Kminus : Time → Ω → Row n)\n      (L : MarkovSemigroup (Row n)),\n      IsProbabilityMeasure M → M (positiveChamber n)ᶜ = 0 →\n      (∀ᵐ ω ∂P, Continuous (fun t => X t ω) ∧ ∀ t, X t ω ∈ positiveChamber n) →\n      HasAutonomousLowerLaw P X (Y 0) L →\n      HasInteriorDensity L (generalConditionedDensity D.eigenfunction D.p rate) →\n      Measure.map (fun ω => (X 0 ω, Y 0 ω)) P = twoLevelLaw M (equalLevelLink D rate θ) →\n      IsReflectedAbove P X Y W Kplus Kminus D.a\n        (fun x => deriv D.a x - wideDrift D.a D.b (D.eigenfunction θ) x)\n        some (fun i => if h : i.val + 1 < n then some ⟨i.val + 1, h⟩ else none) →\n      HasTwoLevelProjection P X Y M (equalLevelLink D rate θ)\n        (dualConditionedDensity D dualP rate θ)",
+      "signature_token_sha256": "2c0e6fe78474a11e6bcd8db2afdea8b3871ccc7e1b44a64dc6942b491815d5b4",
+      "proof_status": "proved at the documented scope",
+      "scope_reference": "CORRESPONDENCE.md",
+      "hypotheses": "All binders and hypotheses are explicit in this signature and its imported definitions. See CORRESPONDENCE.md for scalar-law, boundary, Gibbs initialization, (AO), and (E) qualifications."
+    },
+    {
+      "declaration": "MatrixBMDrift.ComparatorArrays.section4",
+      "suite": "Arrays",
+      "source": "comparators/ComparatorChecks/Arrays/Challenge.lean",
+      "signature": "public theorem section4 (n : ℕ) {Ω : Type*} [MeasurableSpace Ω] :\n  ∀ (hn : 0 < n) (D : DiffusionFamily) (rate : Row n),\n    D.interval = Set.Ioi 0 → D.HasSmoothCoefficients → D.IsAdmissibleAt 0 →\n    EntranceZeroNaturalInfinity D.a D.b →\n    StrictMono rate → (∀ i, 0 ≤ rate i) →\n    (∀ i, D.IsAdmissibleAt (rate i)) →\n    (∀ i, let b := wideDrift D.a D.b (D.eigenfunction (rate i))\n      YamadaWatanabe D.a b ∧ YamadaWatanabe D.a (fun x => deriv D.a x - b x)) →\n    ∀ dualP : ℝ → Time → ℝ → ℝ → ℝ,\n      (∀ i, IsKilledDualDensity D.a (wideDrift D.a D.b (D.eigenfunction (rate i)))\n        (dualP (rate i))) →\n      ∀ M : Measure (Row n), IsProbabilityMeasure M → M (positiveChamber n)ᶜ = 0 →\n        IsProbabilityMeasure (gibbsLaw hn D.a D.b D.eigenfunction rate M) ∧\n        Measure.map (topRow hn) (gibbsLaw hn D.a D.b D.eigenfunction rate M) = M ∧\n        HasStrongGibbsSolution (Ω := Ω) hn D.a D.b D.eigenfunction rate M ∧\n        ∀ (P : Measure Ω) (X W Kplus Kminus : Time → Ω → HalfArray n),\n          Measure.map (X 0) P = gibbsLaw hn D.a D.b D.eigenfunction rate M →\n          IsReflectedHalfArray P X W Kplus Kminus D.a (levelDrift D.a D.b D.eigenfunction rate) →\n          ∃ (Qtop : MarkovSemigroup (Row n))\n              (Q : (k : Level n) → MarkovSemigroup (Row (rowWidth k))),\n            HasMarkovLaw P (fun t ω => topRow hn (X t ω)) Qtop ∧\n            (∀ x ∈ positiveChamber n, ∀ t : Time, 0 < t →\n              HasDensityOn (Qtop.kernel t x) volume (positiveChamber n)\n                (generalConditionedDensity D.eigenfunction D.p rate t x)) ∧\n            (∀ k, HasMarkovLaw P (fun t ω => X t ω k) (Q k) ∧\n              ∀ x ∈ positiveChamber (rowWidth k), ∀ t : Time, 0 < t →\n                HasDensityOn ((Q k).kernel t x) volume (positiveChamber (rowWidth k))\n                  (levelDensity D rate dualP k t x)) ∧\n            ∀ T : Time, Measure.map (X T) P =\n              gibbsLaw hn D.a D.b D.eigenfunction rate (M.bind (Qtop.kernel T))",
+      "signature_token_sha256": "7922a1c4fa991b5ff8456c5860d9a291780f75a4255fa860da98ec5024749cf8",
+      "proof_status": "proved at the documented scope",
+      "scope_reference": "CORRESPONDENCE.md",
+      "hypotheses": "All binders and hypotheses are explicit in this signature and its imported definitions. See CORRESPONDENCE.md for scalar-law, boundary, Gibbs initialization, (AO), and (E) qualifications."
+    },
+    {
+      "declaration": "MatrixBMDrift.ComparatorArrays.section4ConstructedDual",
+      "suite": "Arrays",
+      "source": "comparators/ComparatorChecks/Arrays/Challenge.lean",
+      "signature": "public theorem section4ConstructedDual {Ω : Type*} [MeasurableSpace Ω] {n : ℕ} (hn : 0<n)\n    (D : DiffusionFamily) (rate : Row n)\n    (hI : D.interval=Ioi 0) (hcoef : D.HasSmoothCoefficients)\n    (hzero : D.IsAdmissibleAt 0) (he : EntranceZeroNaturalInfinity D.a D.b)\n    (hstrict : StrictMono rate) (hr : ∀ i, 0≤rate i)\n    (hD : ∀ i, D.IsAdmissibleAt (rate i))\n    (hYW : ∀ i, let b := wideDrift D.a D.b (D.eigenfunction (rate i))\n      YamadaWatanabe D.a b ∧ YamadaWatanabe D.a (fun z => deriv D.a z-b z)) :\n    ∃ dualP : ℝ → Time → ℝ → ℝ → ℝ,\n      (∀ i, IsKilledDualDensity D.a (wideDrift D.a D.b (D.eigenfunction (rate i)))\n        (dualP (rate i))) ∧\n      ∀ M : Measure (Row n), IsProbabilityMeasure M → M (positiveChamber n)ᶜ=0 →\n        IsProbabilityMeasure (gibbsLaw hn D.a D.b D.eigenfunction rate M) ∧\n        (gibbsLaw hn D.a D.b D.eigenfunction rate M).map (topRow hn)=M ∧\n        HasStrongGibbsSolution (Ω := Ω) hn D.a D.b D.eigenfunction rate M ∧\n        ∀ (P : Measure Ω) (X W LP UP : Time → Ω → HalfArray n),\n          P.map (X 0)=gibbsLaw hn D.a D.b D.eigenfunction rate M →\n          IsReflectedHalfArray P X W LP UP D.a (levelDrift D.a D.b D.eigenfunction rate) →\n          ∃ (Qtop : MarkovSemigroup (Row n))\n              (Q : (k : Level n) → MarkovSemigroup (Row (rowWidth k))),\n            HasMarkovLaw P (fun t ω => topRow hn (X t ω)) Qtop ∧\n            (∀ x∈positiveChamber n, ∀ t : Time, 0<t →\n              HasDensityOn (Qtop.kernel t x) volume (positiveChamber n)\n                (generalConditionedDensity D.eigenfunction D.p rate t x)) ∧\n            (∀ k, HasMarkovLaw P (fun t ω => X t ω k) (Q k) ∧\n              ∀ x∈positiveChamber (rowWidth k), ∀ t : Time, 0<t →\n                HasDensityOn ((Q k).kernel t x) volume (positiveChamber (rowWidth k))\n                  (levelDensity D rate dualP k t x)) ∧\n            ∀ T : Time, P.map (X T)=gibbsLaw hn D.a D.b D.eigenfunction rate\n              (M.bind (Qtop.kernel T))",
+      "signature_token_sha256": "3aa87581c464b7b0a933c4c95231f38f230be448d2e924ccda9f020c5d05fe23",
+      "proof_status": "proved at the documented scope",
+      "scope_reference": "CORRESPONDENCE.md",
+      "hypotheses": "All binders and hypotheses are explicit in this signature and its imported definitions. See CORRESPONDENCE.md for scalar-law, boundary, Gibbs initialization, (AO), and (E) qualifications."
+    },
+    {
+      "declaration": "MatrixBMDrift.ComparatorArrays.theorem17",
+      "suite": "Arrays",
+      "source": "comparators/ComparatorChecks/Arrays/Challenge.lean",
+      "signature": "public theorem theorem17 (n : ℕ) {Ω : Type*} [MeasurableSpace Ω] :\n  ∀ (hn : 0 < n) (δ : ℝ) (μ : ClosedChamber n), 2 ≤ δ → StrictMono μ.val →\n    let ν := δ / 2 - 1\n    let ψ := besselPhi ν\n    let rate : Row n := fun i => μ.val i / 2\n    let a : ℝ → ℝ := fun x => 2 * x\n    let b : ℝ → ℝ := fun _ => δ\n    ∀ (M : Measure (Row n)) (P : Measure Ω) (X W Kplus Kminus : Time → Ω → HalfArray n),\n      IsProbabilityMeasure M → M (positiveChamber n)ᶜ = 0 →\n      Measure.map (X 0) P = gibbsLaw hn a b ψ rate M →\n      IsReflectedHalfArray P X W Kplus Kminus a (levelDrift a b ψ rate) →\n      ∃ Q : MarkovSemigroup (Row n),\n        Measure.map (fun ω => topRow hn (X 0 ω)) P = M ∧\n        HasMarkovLaw P (fun t ω => topRow hn (X t ω)) Q ∧\n        ∀ x ∈ positiveChamber n, ∀ t : Time, 0 < t →\n          HasDensityOn (Q.kernel t x) volume (positiveChamber n) (driftSpectralDensity ν μ.val t x)",
+      "signature_token_sha256": "29f299a6c68e39b82a6530719ca89d757134011e84086407b452fa971bb2fd75",
+      "proof_status": "proved at the documented scope",
+      "scope_reference": "CORRESPONDENCE.md",
+      "hypotheses": "All binders and hypotheses are explicit in this signature and its imported definitions. See CORRESPONDENCE.md for scalar-law, boundary, Gibbs initialization, (AO), and (E) qualifications."
+    },
+    {
+      "declaration": "MatrixBMDrift.ComparatorArrays.besqStrongGibbsSolution",
+      "suite": "Arrays",
+      "source": "comparators/ComparatorChecks/Arrays/Challenge.lean",
+      "signature": "public theorem besqStrongGibbsSolution (n : ℕ) {Ω : Type*} [MeasurableSpace Ω] :\n  ∀ (hn : 0 < n) (δ : ℝ) (μ : ClosedChamber n), 2 ≤ δ → StrictMono μ.val →\n    ∀ M : Measure (Row n), IsProbabilityMeasure M → M (positiveChamber n)ᶜ = 0 →\n      let a : ℝ → ℝ := fun x => 2 * x\n      let b : ℝ → ℝ := fun _ => δ\n      let ψ := besselPhi (δ / 2 - 1)\n      let rate : Row n := fun i => μ.val i / 2\n      IsProbabilityMeasure (gibbsLaw hn a b ψ rate M) ∧\n      Measure.map (topRow hn) (gibbsLaw hn a b ψ rate M) = M ∧\n      HasStrongGibbsSolution (Ω := Ω) hn a b ψ rate M",
+      "signature_token_sha256": "dc00c061e4723b58aecbdfb32369c8eca5b94810425f5b7f7414daefd9145651",
+      "proof_status": "proved at the documented scope",
+      "scope_reference": "CORRESPONDENCE.md",
+      "hypotheses": "All binders and hypotheses are explicit in this signature and its imported definitions. See CORRESPONDENCE.md for scalar-law, boundary, Gibbs initialization, (AO), and (E) qualifications."
+    },
+    {
+      "declaration": "MatrixBMDrift.ComparatorSection5.proposition56_strong_gibbs",
+      "suite": "Section5",
+      "source": "comparators/ComparatorChecks/Section5/Challenge.lean",
+      "signature": "theorem proposition56_strong_gibbs\n    {Ω : Type*} [MeasurableSpace Ω] (n : ℕ)\n    {a b : ℝ → ℝ} (R : ScalarDiffusionRegularOn a b (Ioi 0))\n    (hE : EntranceZeroNaturalInfinity a b)\n    (hYW : YamadaWatanabe a b) (hYWD : YamadaWatanabe a (fun z => deriv a z-b z))\n    (P : Measure Ω) [IsProbabilityMeasure P]\n    (Z : Ω → HalfArray (n+1)) (W : Time → Ω → HalfArray (n+1))\n    (hZ : Measurable Z) (hW : ∀ t, Measurable (W t))\n    (hB : ∀ j : Particle (n+1), IsBrownianReal (fun t ω => W t ω j.1 j.2) P)\n    (hInd : iIndepFun (fun j : Particle (n+1) => fun ω t => W t ω j.1 j.2) P)\n    (hFresh : IndepFun Z (fun ω t => W t ω) P)\n    (M : Measure (Row (n+1))) [IsProbabilityMeasure M]\n    (hM : M (positiveChamber (n+1))ᶜ = 0)\n    (hLaw : P.map Z = degenerateArrayGibbsLaw R hE (Nat.succ_pos n) M) :\n    ∃ X LP UP : Time → Ω → HalfArray (n+1),\n      X 0 = Z ∧ IsReflectedHalfArray P X W LP UP a (degenerateArrayDrift a b) ∧\n      HasMarkovLaw P (fun t ω => topRow (Nat.succ_pos n) (X t ω))\n        (degenerateArrayPrimalSemigroup R hE n) ∧\n      HasInteriorDensity (degenerateArrayPrimalSemigroup R hE n) (degenerateArrayPrimalDensity R n) ∧\n      ∀ t, P.map (X t) = degenerateArrayGibbsLaw R hE (Nat.succ_pos n)\n        (M.bind ((degenerateArrayPrimalSemigroup R hE n).kernel t))",
+      "signature_token_sha256": "6ca3dfe43fb6846bdb3fd4a14da87c584c1d2862088e9a0385fb187d49ae8ba7",
+      "proof_status": "proved at the documented scope",
+      "scope_reference": "CORRESPONDENCE.md",
+      "hypotheses": "All binders and hypotheses are explicit in this signature and its imported definitions. See CORRESPONDENCE.md for scalar-law, boundary, Gibbs initialization, (AO), and (E) qualifications."
+    },
+    {
+      "declaration": "MatrixBMDrift.ComparatorSection5.proposition57_general_entrance",
+      "suite": "Section5",
+      "source": "comparators/ComparatorChecks/Section5/Challenge.lean",
+      "signature": "theorem proposition57_general_entrance\n    {Ω : Type*} [MeasurableSpace Ω] {n : ℕ} (hn : 0 < n)\n    (D : DiffusionFamily) (rate : Row n)\n    (hI : D.interval = Ioi 0) (hcoef : D.HasSmoothCoefficients) (hzero : D.IsAdmissibleAt 0)\n    (hentrance : EntranceZeroNaturalInfinity D.a D.b)\n    (hr : StrictMono rate) (hr0 : ∀ i, 0 ≤ rate i) (hrD : ∀ i, D.IsAdmissibleAt (rate i))\n    (hYW : ∀ i, let b := wideDrift D.a D.b (D.eigenfunction (rate i))\n      YamadaWatanabe D.a b ∧ YamadaWatanabe D.a (fun x => deriv D.a x-b x))\n    (M : Time → Measure (Row n)) (Q : MarkovSemigroup (Row n))\n    (hQ : HasInteriorDensity Q (generalConditionedDensity D.eigenfunction D.p rate))\n    (xstar : ℝ) (hE : IsDiagonalChamberEntranceAt xstar M Q)\n    (P : Measure Ω) (X W LP UP : Time → Ω → HalfArray n)\n    (t s : Time) (ht : 0 < t)\n    (hInit : P.map (X 0) = gibbsLaw hn D.a D.b D.eigenfunction rate (M t))\n    (hRef : IsReflectedHalfArray P X W LP UP D.a (levelDrift D.a D.b D.eigenfunction rate)) :\n    P.map (X s) = gibbsLaw hn D.a D.b D.eigenfunction rate (M (t+s))",
+      "signature_token_sha256": "20e65b3c90b431122afc5a514fc67e17249c8daf1830eca03fcd869e5d4f40da",
+      "proof_status": "proved at the documented scope",
+      "scope_reference": "CORRESPONDENCE.md",
+      "hypotheses": "All binders and hypotheses are explicit in this signature and its imported definitions. See CORRESPONDENCE.md for scalar-law, boundary, Gibbs initialization, (AO), and (E) qualifications."
+    },
+    {
+      "declaration": "MatrixBMDrift.ComparatorSection5.lemma59_besq_zero_entrance",
+      "suite": "Section5",
+      "source": "comparators/ComparatorChecks/Section5/Challenge.lean",
+      "signature": "theorem lemma59_besq_zero_entrance {n : ℕ} (δ : ℝ) (hδ : 2 ≤ δ)\n    (μ : ClosedChamber n) (hμ : StrictMono μ.val) :\n    let ν := δ / 2 - 1\n    ∃ Q : MarkovSemigroup (Row n),\n      HasInteriorDensity Q (driftSpectralDensity ν μ.val) ∧\n      IsStrictChamberEntranceLaw (wideBesqZeroEntranceMeasure ν μ) Q ∧\n      ∀ (t : Time), 0 < t → ∀ A : Set (Row n), MeasurableSet A →\n        Tendsto (fun x => (Q.kernel t x).real A) (𝓝[positiveChamber n] (0 : Row n))\n          (𝓝 ((wideBesqZeroEntranceMeasure ν μ t).real A))",
+      "signature_token_sha256": "fa6e5f498cd3448b55cf395d28c7f975bd3e50270a13cf7e3996cbc63663e332",
+      "proof_status": "proved at the documented scope",
+      "scope_reference": "CORRESPONDENCE.md",
+      "hypotheses": "All binders and hypotheses are explicit in this signature and its imported definitions. See CORRESPONDENCE.md for scalar-law, boundary, Gibbs initialization, (AO), and (E) qualifications."
+    },
+    {
+      "declaration": "MatrixBMDrift.ComparatorSection5.proposition510_conditioned_projected_edge",
+      "suite": "Section5",
+      "source": "comparators/ComparatorChecks/Section5/Challenge.lean",
+      "signature": "theorem proposition510_conditioned_projected_edge\n    {Ω : Type*} [MeasurableSpace Ω] {n : ℕ} (hn : 0 < n)\n    (D : DiffusionFamily) (hD : D.IsAdmissible) (hAO : D.AsymptoticallyOrdered)\n    (hI : D.interval = Ioi 0) (hentrance : EntranceZeroNaturalInfinity D.a D.b)\n    (rate : Row n) (hr : StrictMono rate) (hr0 : ∀ i, 0 ≤ rate i)\n    (hYW : ∀ i, let b := wideDrift D.a D.b (D.eigenfunction (rate i))\n      YamadaWatanabe D.a b ∧ YamadaWatanabe D.a (fun x => deriv D.a x-b x))\n    (M : Measure (Row n)) [IsProbabilityMeasure M] (hM : M (positiveChamber n)ᶜ = 0)\n    (P : Measure Ω) (X W Kplus Kminus : Time → Ω → HalfArray n)\n    (hInit : P.map (X 0) = gibbsLaw hn D.a D.b D.eigenfunction rate M)\n    (hRef : IsReflectedHalfArray P X W Kplus Kminus D.a\n      (levelDrift D.a D.b D.eigenfunction rate)) :\n    let R := M.bind (fun x => ProbabilityTheory.cond\n      (independentLaw (fun i => D.paths (rate i)) x) (noCollision D.interval))\n    P.map (fun ω => section5RightEdge (X 0 ω)) =\n        (gibbsLaw hn D.a D.b D.eigenfunction rate M).map section5RightEdge ∧\n      P.map (fun ω t => section5RightEdge (X t ω) (topLevel hn)) =\n        R.map (fun w t => section5RowMaximum hn (observe t w)) ∧\n      ∃ (F : Ω → C(Time,ℝ)) (G : EnsemblePath n → C(Time,ℝ)),\n        Measurable F ∧ Measurable G ∧\n        (∀ᵐ ω ∂P, ∀ t, F ω t = section5RightEdge (X t ω) (topLevel hn)) ∧\n        (∀ᵐ w ∂R, ∀ t, G w t = section5RowMaximum hn (observe t w)) ∧ P.map F = R.map G",
+      "signature_token_sha256": "b66a9ed5540f7576d134c4f8b969b3ed6c187490c7a2e811fc326e8b7cd090a2",
+      "proof_status": "proved at the documented scope",
+      "scope_reference": "CORRESPONDENCE.md",
+      "hypotheses": "All binders and hypotheses are explicit in this signature and its imported definitions. See CORRESPONDENCE.md for scalar-law, boundary, Gibbs initialization, (AO), and (E) qualifications."
+    },
+    {
+      "declaration": "MatrixBMDrift.ComparatorSection5.proposition56_all_rows",
+      "suite": "Section5",
+      "source": "comparators/ComparatorChecks/Section5/Challenge.lean",
+      "signature": "theorem proposition56_all_rows\n    {Ω : Type*} [MeasurableSpace Ω] {n : ℕ} (hn : 0 < n)\n    {a b : ℝ → ℝ} (R : ScalarDiffusionRegularOn a b (Ioi 0))\n    (hE : EntranceZeroNaturalInfinity a b)\n    (hYW : YamadaWatanabe a b) (hYWD : YamadaWatanabe a (fun z => deriv a z-b z))\n    (P : Measure Ω) [IsProbabilityMeasure P]\n    (X W Kplus Kminus : Time → Ω → HalfArray n)\n    (hRef : IsReflectedHalfArray P X W Kplus Kminus a (degenerateArrayDrift a b))\n    (M : Measure (Row n)) [IsProbabilityMeasure M]\n    (hLaw : P.map (X 0) = degenerateArrayGibbsLaw R hE hn M) :\n    (∀ m, m < n →\n      HasMarkovLaw P (section4Row X (2*m) (halfArrayRow_width_even m))\n        (degenerateArrayPrimalSemigroup R hE m) ∧\n      HasInteriorDensity (degenerateArrayPrimalSemigroup R hE m) (degenerateArrayPrimalDensity R m)) ∧\n    ∀ m, m+1 < n →\n      HasMarkovLaw P (section4Row X (2*m+1) (halfArrayRow_width_odd m))\n        (degenerateArrayDualSemigroup R hE m) ∧\n      HasInteriorDensity (degenerateArrayDualSemigroup R hE m) (degenerateArrayDualDensity R m)",
+      "signature_token_sha256": "be4755fb9e3d42a8c05646e29c6526037ed80d0b83fb6b0d97a83498090158e8",
+      "proof_status": "proved at the documented scope",
+      "scope_reference": "CORRESPONDENCE.md",
+      "hypotheses": "All binders and hypotheses are explicit in this signature and its imported definitions. See CORRESPONDENCE.md for scalar-law, boundary, Gibbs initialization, (AO), and (E) qualifications."
+    },
+    {
+      "declaration": "MatrixBMDrift.ComparatorSection5.proposition56_same_basis",
+      "suite": "Section5",
+      "source": "comparators/ComparatorChecks/Section5/Challenge.lean",
+      "signature": "theorem proposition56_same_basis\n    {Ω : Type*} [MeasurableSpace Ω] {n : ℕ} (hn : 0 < n)\n    {a b : ℝ → ℝ} (R : ScalarDiffusionRegularOn a b (Ioi 0))\n    (hYW : YamadaWatanabe a b) (hYWD : YamadaWatanabe a (fun z => deriv a z-b z))\n    {P : Measure Ω} {X Y W L U L' U' : Time → Ω → HalfArray n}\n    (hX : IsReflectedHalfArray P X W L U a (degenerateArrayDrift a b))\n    (hY : IsReflectedHalfArray P Y W L' U' a (degenerateArrayDrift a b))\n    (hStart : X 0 =ᵐ[P] Y 0) :\n    ∀ᵐ ω ∂P, ∀ t, X t ω = Y t ω ∧ L t ω = L' t ω ∧ U t ω = U' t ω",
+      "signature_token_sha256": "1c15096e0d04256adeed6a3b2e53fbe519653c05cc65d00759a2621db254d3ea",
+      "proof_status": "proved at the documented scope",
+      "scope_reference": "CORRESPONDENCE.md",
+      "hypotheses": "All binders and hypotheses are explicit in this signature and its imported definitions. See CORRESPONDENCE.md for scalar-law, boundary, Gibbs initialization, (AO), and (E) qualifications."
+    },
+    {
+      "declaration": "MatrixBMDrift.ComparatorOrigin.besq_origin_reflected_law",
+      "suite": "Origin",
+      "source": "comparators/ComparatorChecks/Origin/Challenge.lean",
+      "signature": "theorem besq_origin_reflected_law\n    (j : ℕ) (δ : ℝ) (hδ : 2 ≤ δ) (μ : ClosedChamber (j+1)) (hμ : StrictMono μ.val) :\n    ∃ (P : Measure C(Time,HalfArray (j+1)))\n      (A : ∀ a : PositiveTime, BesqGibbsArrayTail (Nat.succ_pos j) δ μ a)\n      (R : ∀ a : PositiveTime, BesqGibbsArraySample (j+1) → C(Time,BesqArrayJointRecord (j+1)))\n      (Q : Measure C(Time,BesqArrayJointRecord (j+1))),\n      IsProbabilityMeasure P ∧ OriginSDER δ μ Q ∧\n      Q.map besqArrayPositionRecord=P ∧\n      (∀ a : PositiveTime, P.map (fun p => p a.val)=besqZeroEntranceGibbs (Nat.succ_pos j) δ μ a.val) ∧\n      (∀ a, Measurable (R a)) ∧\n      (∀ a, ∀ᵐ ω ∂(A a).measure, ∀ t,\n        R a ω t=besqArrayJointValue (A a).position (A a).driver (A a).lowerPush (A a).upperPush t ω) ∧\n      (∀ a : PositiveTime, Q.map (shiftCentered a.val)=(A a).measure.map (R a))",
+      "signature_token_sha256": "a6c52db00cf75b94ab7029adaaa429ddb3c17334178f5eced51c5d8d390a9ee3",
+      "proof_status": "proved at the documented scope",
+      "scope_reference": "CORRESPONDENCE.md",
+      "hypotheses": "All binders and hypotheses are explicit in this signature and its imported definitions. See CORRESPONDENCE.md for scalar-law, boundary, Gibbs initialization, (AO), and (E) qualifications."
+    },
+    {
+      "declaration": "MatrixBMDrift.ComparatorOrigin.remark513_besq_origin_edge",
+      "suite": "Origin",
+      "source": "comparators/ComparatorChecks/Origin/Challenge.lean",
+      "signature": "theorem remark513_besq_origin_edge (j : ℕ) (δ : ℝ) (hδ : 2≤δ)\n    (μ : ClosedChamber (j+1)) (hμ : StrictMono μ.val)\n    {S : Set (Row (j+1))} {K : Kernel S C(Time,Row (j+1))} {H : MarkovSemigroup (Row (j+1))}\n    (origin : BesqOriginalOriginPathLaw (δ/2-1) μ S K H)\n    (hH : HasInteriorDensity H (driftSpectralDensity (δ/2-1) μ.val)) :\n    ∃ Q : Measure C(Time,BesqArrayJointRecord (j+1)), OriginSDER δ μ Q ∧\n      Q.map (fun p => (⟨fun z : BesqArrayJointRecord (j+1) =>\n        section5RightEdge z.1 (topLevel (Nat.succ_pos j)),\n        (continuous_apply (topLevel (Nat.succ_pos j))).comp\n          (continuous_section5RightEdge.comp continuous_fst)⟩ : C(BesqArrayJointRecord (j+1),ℝ)).comp p) =\n        (origin.punctured.map origin.attach).map (fun p =>\n          (⟨section5RowMaximum (Nat.succ_pos j),continuous_section5RowMaximum (Nat.succ_pos j)⟩ :\n            C(Row (j+1),ℝ)).comp p)",
+      "signature_token_sha256": "323ee7a9b88697e242a787d2a918e28612163b80f0324ab700cfb666e331be97",
+      "proof_status": "proved at the documented scope",
+      "scope_reference": "CORRESPONDENCE.md",
+      "hypotheses": "All binders and hypotheses are explicit in this signature and its imported definitions. See CORRESPONDENCE.md for scalar-law, boundary, Gibbs initialization, (AO), and (E) qualifications."
+    },
+    {
+      "declaration": "ComparatorChecks.Appendices.appendixA1_globalSDE",
+      "suite": "Appendices",
+      "source": "comparators/ComparatorChecks/Appendices/Challenge.lean",
+      "signature": "theorem appendixA1_globalSDE\n    {D : DiffusionFamily} (hD : D.IsAdmissible) (hAO : D.AsymptoticallyOrdered)\n    (hI : D.interval = Ioi 0) (hentrance : EntranceZeroNaturalInfinity D.a D.b)\n    {n : ℕ} (hn : 0 < n) (rate : Row n) (horder : StrictMono rate) (hr : ∀ i, 0 ≤ rate i)\n    (hYW : ∀ i, YamadaWatanabe D.a (wideDrift D.a D.b (D.eigenfunction (rate i))))\n    (x : Row n) (hx : x ∈ positiveChamber n)\n    {Ω : Type*} {mΩ : MeasurableSpace Ω} (P : Measure Ω) [IsProbabilityMeasure P]\n    (B : Fin n → MatrixBMDrift.Time → Ω → ℝ) (hB : ∀ i, IsBrownianReal (B i) P)\n    (ℱ : Filtration MatrixBMDrift.Time mΩ) (hBa : ∀ i, StronglyAdapted ℱ (B i))\n    (hind : ∀ i s t, s ≤ t → Indep\n      (MeasurableSpace.comap (fun ω => B i t ω-B i s ω) inferInstance) (ℱ s) P)\n    (hcross : ∀ i j, i ≠ j → ∀ s t, s ≤ t →\n      IndepFun (fun ω => B i t ω-B i s ω) (fun ω => B j t ω-B j s ω) P)\n    (hjoint : ∀ i j, i ≠ j → ∀ s t, s ≤ t →\n      Indep (MeasurableSpace.comap (fun ω => (B i t ω-B i s ω,B j t ω-B j s ω)) inferInstance) (ℱ s) P) :\n    ∃ S : AppendixMaximalLocalSDE D rate x B hB ℱ hBa hind,\n      StronglyAdapted ℱ S.path ∧ StronglyAdapted ℱ S.noise ∧\n      S.path 0 =ᵐ[P] (fun _ => x) ∧ (∀ᵐ ω ∂P, S.lifetime ω = ⊤) ∧\n      (∀ᵐ ω ∂P, Continuous (fun t => S.path t ω) ∧ Continuous (fun t => S.noise t ω) ∧\n        (∀ t, S.path t ω ∈ positiveChamber n) ∧\n        ∀ T i, S.path T ω i = x i +\n          (∫ r in Ioc (0:ℝ) (T:ℝ), appendixSingularDrift D rate (S.path r.toNNReal ω) i)+S.noise T ω i) ∧\n      ∀ R : AppendixMaximalLocalSDE D rate x B hB ℱ hBa hind,\n        ∀ᵐ ω ∂P, R.lifetime ω = ⊤ ∧ ∀ t : MatrixBMDrift.Time,\n          S.path t ω = R.path t ω ∧ S.noise t ω = R.noise t ω",
+      "signature_token_sha256": "78c58dccae18091e4ad9ff83276c1cfc446d76bcb10253d847ca2ce0c8047db1",
+      "proof_status": "proved at the documented scope",
+      "scope_reference": "CORRESPONDENCE.md",
+      "hypotheses": "All binders and hypotheses are explicit in this signature and its imported definitions. See CORRESPONDENCE.md for scalar-law, boundary, Gibbs initialization, (AO), and (E) qualifications."
+    },
+    {
+      "declaration": "ComparatorChecks.Appendices.appendixA1_conditionedSDE",
+      "suite": "Appendices",
+      "source": "comparators/ComparatorChecks/Appendices/Challenge.lean",
+      "signature": "theorem appendixA1_conditionedSDE\n    {D : DiffusionFamily} (hD : D.IsAdmissible) (hAO : D.AsymptoticallyOrdered)\n    (hI : D.interval = Ioi 0) (he : EntranceZeroNaturalInfinity D.a D.b)\n    {n : ℕ} (hn : 0 < n) (rate : Row n) (horder : StrictMono rate) (hr : ∀ i, 0 ≤ rate i)\n    (hYW : ∀ i, YamadaWatanabe D.a (wideDrift D.a D.b (D.eigenfunction (rate i))))\n    (x : Row n) (hx : x ∈ positiveChamber n) :\n    let Q := ProbabilityTheory.cond (independentLaw (fun i => D.paths (rate i)) x) (noCollision D.interval)\n    ∃ hQ : IsProbabilityMeasure Q,\n    letI : IsProbabilityMeasure Q := hQ\n    ∃ H : AppendixBrownianDriverContract Q (appendixObservationFiltration n)\n        (fun t w i => appendixRecoveredBrownian D rate x i t w),\n    ∃ S : AppendixMaximalLocalSDE D rate x (appendixRecoveredBrownian D rate x) H.brownian\n      (appendixObservationFiltration n)\n      (fun i t => (continuous_apply i).comp_stronglyMeasurable (H.adapted t)) H.increment_past,\n      StronglyAdapted (appendixObservationFiltration n) S.path ∧\n      StronglyAdapted (appendixObservationFiltration n) S.noise ∧\n      (∀ᵐ w ∂Q, S.lifetime w = ⊤) ∧ (∀ᵐ w ∂Q, ∀ t, S.path t w = observe t w) ∧\n      ∀ R : AppendixMaximalLocalSDE D rate x (appendixRecoveredBrownian D rate x) H.brownian\n        (appendixObservationFiltration n)\n        (fun i t => (continuous_apply i).comp_stronglyMeasurable (H.adapted t)) H.increment_past,\n        ∀ᵐ w ∂Q, R.lifetime w = ⊤ ∧ ∀ t,\n          S.path t w = R.path t w ∧ S.noise t w = R.noise t w",
+      "signature_token_sha256": "45b2ab9f00c40f486f414c21e45cecbae1edcfae09a40fad84ddcc0736b2f6dd",
+      "proof_status": "proved at the documented scope",
+      "scope_reference": "CORRESPONDENCE.md",
+      "hypotheses": "All binders and hypotheses are explicit in this signature and its imported definitions. See CORRESPONDENCE.md for scalar-law, boundary, Gibbs initialization, (AO), and (E) qualifications."
+    },
+    {
+      "declaration": "ComparatorChecks.Appendices.appendixB_temporal",
+      "suite": "Appendices",
+      "source": "comparators/ComparatorChecks/Appendices/Challenge.lean",
+      "signature": "theorem appendixB_temporal {n : ℕ}\n    (D : DiffusionFamily) (rate x : Row n) (hD : D.IsAdmissible)\n    (hAO : D.AsymptoticallyOrdered) (hstrict : StrictMono rate) (hr : ∀ i, 0 ≤ rate i)\n    (hx : x ∈ orderedIn D.interval n) :\n    ∃ p : MatrixBMDrift.Time → ℝ → ℝ → ℝ,\n      (∀ t, Measurable (Function.uncurry (p t))) ∧\n      (∀ t u, 0 < t → u ∈ D.interval → D.p t u =ᵐ[volume.restrict D.interval] p t u) ∧\n      ∀ (J : Finset ℝ), J.Nonempty → (∀ t ∈ J, 0 < t) → ∀ k,\n        let P := cond (independentLaw (fun i => D.paths (rate i)) x) (noCollision D.interval)\n        let K := gridExtendedKernel ({ D with p := p } : DiffusionFamily) rate x (J:=J)\n        (∀ᵐ z ∂spaceTimeReference J k, 0 ≤ markedKernelDeterminant K z) ∧\n          expectedFactorialMeasure\n            (P.map (fun w t => Configuration.ofTuple (observe t.toNNReal w))) J k =\n            (spaceTimeReference J k).withDensity (fun z => ENNReal.ofReal (markedKernelDeterminant K z))",
+      "signature_token_sha256": "1b72157576c868ad628afc9559c5fd14b9db7001f7e629ab218ccefc1588b4bb",
+      "proof_status": "proved at the documented scope",
+      "scope_reference": "CORRESPONDENCE.md",
+      "hypotheses": "All binders and hypotheses are explicit in this signature and its imported definitions. See CORRESPONDENCE.md for scalar-law, boundary, Gibbs initialization, (AO), and (E) qualifications."
+    },
+    {
+      "declaration": "ComparatorChecks.Appendices.appendixB_spatial",
+      "suite": "Appendices",
+      "source": "comparators/ComparatorChecks/Appendices/Challenge.lean",
+      "signature": "theorem appendixB_spatial\n    {j : ℕ} {D : DiffusionFamily} {rate : Row (j+1)} (H : GeneralSpatialDiffusionData D rate)\n    {Ω : Type*} [MeasurableSpace Ω]\n    (hYW : ∀ i, let b := wideDrift D.a D.b (D.eigenfunction (rate i))\n      YamadaWatanabe D.a b ∧ YamadaWatanabe D.a (fun z => deriv D.a z-b z))\n    (P : Measure Ω) (X W LP UP : MatrixBMDrift.Time → Ω → HalfArray (j+1)) (start : Chamber (j+1))\n    (hInit : P.map (X 0) = gibbsLaw (Nat.succ_pos j) D.a D.b D.eigenfunction rate (Measure.dirac start.val))\n    (hRef : IsReflectedHalfArray P X W LP UP D.a (levelDrift D.a D.b D.eigenfunction rate)) :\n    ∃ p : MatrixBMDrift.Time → ℝ → ℝ → ℝ,\n      (∀ t x, Measurable (p t x)) ∧\n      (∀ t x, 0 < t → x ∈ D.interval → D.p t x =ᵐ[volume.restrict D.interval] p t x) ∧\n      ∀ (t : MatrixBMDrift.Time), 0 < t → ∀ k : ℕ,\n        let J := arrayLevelMarks (j+1)\n        let K (a : J) (u : ℝ) (b : J) (v : ℝ) :=\n          let D' : DiffusionFamily := { D with p := p }\n          generalSpatialKernel (generalSpatialWeights D' rate) j\n            (generalSpatialTerminalTest D' rate t start)\n            ((besqSpatialMarksOrderIso j).symm a) u ((besqSpatialMarksOrderIso j).symm b) v\n        (∀ᵐ u ∂spaceTimeReference J k, 0 ≤ markedKernelDeterminant K u) ∧\n        InfiniteDyson.expectedFactorialMeasure (arrayConfigurationLaw (P.map (X t))\n          (arrayLevelMarksEquiv (j+1))) J k =\n        (spaceTimeReference J k).withDensity (fun u => ENNReal.ofReal (markedKernelDeterminant K u))",
+      "signature_token_sha256": "6b923b07588f61a0b64fcb2bc04e60136479082f936e1bae01fc0d9cea314fd6",
+      "proof_status": "proved at the documented scope",
+      "scope_reference": "CORRESPONDENCE.md",
+      "hypotheses": "All binders and hypotheses are explicit in this signature and its imported definitions. See CORRESPONDENCE.md for scalar-law, boundary, Gibbs initialization, (AO), and (E) qualifications."
+    },
+    {
+      "declaration": "ComparatorChecks.Appendices.appendixB_besqZeroEntrance",
+      "suite": "Appendices",
+      "source": "comparators/ComparatorChecks/Appendices/Challenge.lean",
+      "signature": "theorem appendixB_besqZeroEntrance\n    (j : ℕ) (δ : ℝ) (hδ : 2 ≤ δ) (μ : ClosedChamber (j+1)) (hμ : StrictMono μ.val)\n    (t : MatrixBMDrift.Time) (ht : 0 < t) (k : ℕ) :\n    let J := arrayLevelMarks (j+1)\n    let K (a : J) (x : ℝ) (b : J) (y : ℝ) :=\n      besqSpatialKernel (δ/2-1) (besqSpatialActualRate μ) j t\n        ((besqSpatialMarksOrderIso j).symm a) x ((besqSpatialMarksOrderIso j).symm b) y\n    (∀ᵐ u ∂spaceTimeReference J k, 0 ≤ markedKernelDeterminant K u) ∧\n    expectedFactorialMeasure (zeroEntranceArrayConfigurationLaw (Nat.succ_pos j) δ μ t) J k =\n      (spaceTimeReference J k).withDensity (fun u => ENNReal.ofReal (markedKernelDeterminant K u))",
+      "signature_token_sha256": "0a14006588785708882e5f3aef9ff6aa47300f00b47ca88fb21249323623a143",
+      "proof_status": "proved at the documented scope",
+      "scope_reference": "CORRESPONDENCE.md",
+      "hypotheses": "All binders and hypotheses are explicit in this signature and its imported definitions. See CORRESPONDENCE.md for scalar-law, boundary, Gibbs initialization, (AO), and (E) qualifications."
+    },
+    {
+      "declaration": "ComparatorChecks.Appendices.appendixB_besqZeroEntranceEvolution",
+      "suite": "Appendices",
+      "source": "comparators/ComparatorChecks/Appendices/Challenge.lean",
+      "signature": "theorem appendixB_besqZeroEntranceEvolution\n    {Ω : Type*} [MeasurableSpace Ω] (j : ℕ) (δ : ℝ) (hδ : 2 ≤ δ)\n    (μ : ClosedChamber (j+1)) (hμ : StrictMono μ.val) (P : Measure Ω)\n    (X W LP UP : MatrixBMDrift.Time → Ω → HalfArray (j+1)) (t s : MatrixBMDrift.Time) (ht : 0 < t)\n    (hInit : P.map (X 0) = zeroEntranceArrayLaw (Nat.succ_pos j) δ μ t)\n    (hRef : IsReflectedHalfArray P X W LP UP (fun u => 2*u)\n      (levelDrift (fun u => 2*u) (fun _ => δ) (besselPhi (δ/2-1)) (fun i => μ.val i/2)))\n    (k : ℕ) :\n    let J := arrayLevelMarks (j+1)\n    let K (a : J) (x : ℝ) (b : J) (y : ℝ) :=\n      besqSpatialKernel (δ/2-1) (besqSpatialActualRate μ) j (t+s)\n        ((besqSpatialMarksOrderIso j).symm a) x ((besqSpatialMarksOrderIso j).symm b) y\n    (∀ᵐ u ∂spaceTimeReference J k, 0 ≤ markedKernelDeterminant K u) ∧\n    expectedFactorialMeasure (arrayConfigurationLaw (P.map (X s)) (arrayLevelMarksEquiv (j+1)))\n      J k = (spaceTimeReference J k).withDensity\n        (fun u => ENNReal.ofReal (markedKernelDeterminant K u))",
+      "signature_token_sha256": "6604520326eec0882d8353251e99ac2481328753aae9f2c3b415b36e3730f772",
+      "proof_status": "proved at the documented scope",
+      "scope_reference": "CORRESPONDENCE.md",
+      "hypotheses": "All binders and hypotheses are explicit in this signature and its imported definitions. See CORRESPONDENCE.md for scalar-law, boundary, Gibbs initialization, (AO), and (E) qualifications."
+    }
+  ]
+}

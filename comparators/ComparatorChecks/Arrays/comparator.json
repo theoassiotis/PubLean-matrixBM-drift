@@ -1,0 +1,19 @@
+{
+  "challenge_module": "ComparatorChecks.Arrays.Challenge",
+  "solution_module": "ComparatorChecks.Arrays.Solution",
+  "theorem_names": [
+    "MatrixBMDrift.ComparatorArrays.proposition48",
+    "MatrixBMDrift.ComparatorArrays.proposition412",
+    "MatrixBMDrift.ComparatorArrays.proposition413",
+    "MatrixBMDrift.ComparatorArrays.section4",
+    "MatrixBMDrift.ComparatorArrays.section4ConstructedDual",
+    "MatrixBMDrift.ComparatorArrays.theorem17",
+    "MatrixBMDrift.ComparatorArrays.besqStrongGibbsSolution"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

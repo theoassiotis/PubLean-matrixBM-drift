@@ -1,0 +1,86 @@
+[
+  {
+    "file": "appendices.txt",
+    "source_sha256": "ceba2d1c4523911d54762676574b84c0f49f47d281c1de19b538dd13554f7a7e",
+    "excerpt_sha256": "ceba2d1c4523911d54762676574b84c0f49f47d281c1de19b538dd13554f7a7e",
+    "redacted_lines": 0,
+    "historical": true
+  },
+  {
+    "file": "arrays-initial-rejection.txt",
+    "source_sha256": "f75383f78c5dc48bcbaca8c155fe35e99b4d5dfabe9f5c8932fac9c561ac5085",
+    "excerpt_sha256": "f75383f78c5dc48bcbaca8c155fe35e99b4d5dfabe9f5c8932fac9c561ac5085",
+    "redacted_lines": 0,
+    "historical": true
+  },
+  {
+    "file": "arrays.txt",
+    "source_sha256": "306f03d8768b82995669184e3e54a45830669476c558cba48aa25388fbe36ff3",
+    "excerpt_sha256": "306f03d8768b82995669184e3e54a45830669476c558cba48aa25388fbe36ff3",
+    "redacted_lines": 0,
+    "historical": true
+  },
+  {
+    "file": "compatibility.txt",
+    "source_sha256": "23459c9657359eebc6fdde07f5f09a0bdd60bb579f9367dc0d785dfb6ff36ac2",
+    "excerpt_sha256": "c89efd62465f39c45ef3204cb9758866652ac35103298ee84ab28d4852ee3d26",
+    "redacted_lines": 2,
+    "historical": true
+  },
+  {
+    "file": "conditioning.txt",
+    "source_sha256": "4282143042f670f3c1586fbbdba70afbc8e8cfa087a1afd6625c2a65eb745350",
+    "excerpt_sha256": "4282143042f670f3c1586fbbdba70afbc8e8cfa087a1afd6625c2a65eb745350",
+    "redacted_lines": 0,
+    "historical": true
+  },
+  {
+    "file": "matrix-disk-interruption.txt",
+    "source_sha256": "d19ef9fe09be3bd28beb7afe89031b4f19cf8c57209499728a304ed0f15bf905",
+    "excerpt_sha256": "d19ef9fe09be3bd28beb7afe89031b4f19cf8c57209499728a304ed0f15bf905",
+    "redacted_lines": 0,
+    "historical": true
+  },
+  {
+    "file": "matrix-independent-kernels.txt",
+    "source_sha256": "af7cbf8d1042c1beab2887130861893eaadae07ec0ee2f501a45b77cc67492fb",
+    "excerpt_sha256": "af7cbf8d1042c1beab2887130861893eaadae07ec0ee2f501a45b77cc67492fb",
+    "redacted_lines": 0,
+    "historical": true
+  },
+  {
+    "file": "matrix.txt",
+    "source_sha256": "214b20a5958bde33ec4c06d41debf8f97408f7e59acd83c4a28fe3047b116d8d",
+    "excerpt_sha256": "214b20a5958bde33ec4c06d41debf8f97408f7e59acd83c4a28fe3047b116d8d",
+    "redacted_lines": 0,
+    "historical": true
+  },
+  {
+    "file": "ordinary-build.txt",
+    "source_sha256": "65f25b2bc2749345f5c05c08d3019994041c3b3a632298d380725a85c9532bb0",
+    "excerpt_sha256": "65f25b2bc2749345f5c05c08d3019994041c3b3a632298d380725a85c9532bb0",
+    "redacted_lines": 0,
+    "historical": true
+  },
+  {
+    "file": "origin.txt",
+    "source_sha256": "db700e86a1bf28321e60ad4a8f2c2d2cb64b81260bcef40936a9085722da199d",
+    "excerpt_sha256": "db700e86a1bf28321e60ad4a8f2c2d2cb64b81260bcef40936a9085722da199d",
+    "redacted_lines": 0,
+    "historical": true
+  },
+  {
+    "file": "section5-initial-rejection.txt",
+    "source_sha256": "9cb3b8736c94aaa4f33c2d71dca613d14d0fa697ebc2dcda3ab8f4d9ed586369",
+    "excerpt_sha256": "9cb3b8736c94aaa4f33c2d71dca613d14d0fa697ebc2dcda3ab8f4d9ed586369",
+    "redacted_lines": 0,
+    "historical": true
+  },
+  {
+    "file": "section5.txt",
+    "source_sha256": "4ea93afe50023f7dac798feceaaaeb64e2803e320e354ebcf040ee8c1ac7d5a6",
+    "excerpt_sha256": "4ea93afe50023f7dac798feceaaaeb64e2803e320e354ebcf040ee8c1ac7d5a6",
+    "redacted_lines": 0,
+    "historical": true
+  }
+]

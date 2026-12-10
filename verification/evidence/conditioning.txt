@@ -1,0 +1,20 @@
+Selected verbatim log lines. The runner writes the full console output on reproduction.
+
+CPU affinity 0,1,2,3
+Command lake comparator --config ComparatorChecks/Conditioning/comparator.json
+Resolving dependencies
+Building ComparatorChecks.Conditioning.Challenge
+⚠ [2864/2864] Built ComparatorChecks.Conditioning.Challenge (1.5s)
+warning: ComparatorChecks/Conditioning/Challenge.lean:10:15: declaration uses `sorry`
+warning: ComparatorChecks/Conditioning/Challenge.lean:25:15: declaration uses `sorry`
+warning: ComparatorChecks/Conditioning/Challenge.lean:34:15: declaration uses `sorry`
+Build completed successfully (2864 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, MatrixBMDrift.ComparatorConditioning.theorem14, MatrixBMDrift.ComparatorConditioning.corollary16, MatrixBMDrift.ComparatorConditioning.section3, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from ComparatorChecks.Conditioning.Challenge
+Building ComparatorChecks.Conditioning.Solution
+✔ [5143/5143] Built ComparatorChecks.Conditioning.Solution (1.9s)
+Build completed successfully (5143 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, MatrixBMDrift.ComparatorConditioning.theorem14, MatrixBMDrift.ComparatorConditioning.corollary16, MatrixBMDrift.ComparatorConditioning.section3, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from ComparatorChecks.Conditioning.Solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+Exit status 0
